@@ -113,11 +113,7 @@ src/
 
 ### Product prototypes
 
-Standalone demos that are **not** part of the wayalabs.com Next app:
-
-| Path | What |
-|---|---|
-| `prototypes/ai-factory` | Gamified multi-agent orchestration (Neon Cart + Forge Line + locked Signal Hub). Run with `cd prototypes/ai-factory && npm install && npm run dev`. |
+AI Factory is a standalone app, not part of the wayalabs.com Next app: [wayalabs/ai-factory](https://github.com/wayalabs/ai-factory) (production Vercel project `ai-factory`).
 
 ---
 
@@ -212,7 +208,7 @@ Configure environment variables in the Vercel dashboard (Settings → Environmen
 
 | Package | Description | License |
 |---|---|---|
-| [`prototypes/ai-factory`](./prototypes/ai-factory) | **AI Factory** — command-floor prototype: agent crews, income funnels, Neon proofs, Stripe webhooks. [Live](https://ai-factory-pink.vercel.app) | Proprietary |
+| [wayalabs/ai-factory](https://github.com/wayalabs/ai-factory) | **AI Factory** — command-floor app: agent crews, income funnels, Neon proofs, Stripe webhooks. Production Vercel project `ai-factory`. | Proprietary (see that repo) |
 
 ---
 
@@ -227,4 +223,4 @@ Configure environment variables in the Vercel dashboard (Settings → Environmen
 ## License
 
 - **wayalabs.com site** (`src/`, site docs): MIT © [Wayalabs](https://wayalabs.com)
-- **AI Factory prototype** (`prototypes/ai-factory/`): [Proprietary — All Rights Reserved](./prototypes/ai-factory/LICENSE)
+- **AI Factory** ([wayalabs/ai-factory](https://github.com/wayalabs/ai-factory)): proprietary — see that repository

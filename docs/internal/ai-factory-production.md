@@ -3,8 +3,8 @@
 Internal plan. Replaces mock tick agents with real bots, webhooks, and connectors while keeping the Factory floor as the control UI.
 
 **Status:** planning  
-**Prototype:** `prototypes/ai-factory` · live `ai-factory-pink.vercel.app`  
-**Reuse:** Neon Postgres (`wayalabs` project), Resend, `CRON_SECRET` cron auth
+**App:** [wayalabs/ai-factory](https://github.com/wayalabs/ai-factory) · production Vercel project `ai-factory`  
+**Reuse:** Neon Postgres (`wayalabs` project), Resend, `CRON_SECRET` cron auth. Factory migrations stay in this repo (`db/migrations/`).
 
 ---
 
@@ -140,7 +140,7 @@ Before inserting a credit:
 4. **Ledger unique constraint:** one `credit` per `(tenant_id, commerce_key)` — second source stores the webhook as evidence only
 5. Book-of-record preference when creating a *new* canonical: Stripe PI → Charge → Shopify order → checkout → run fallback
 
-Helpers live in `prototypes/ai-factory/src/lib/factory/commerce-key.ts`.
+Helpers live in [wayalabs/ai-factory](https://github.com/wayalabs/ai-factory) (`src/lib/factory/commerce-key.ts`).
 
 #### Refunds & disputes (P2)
 
@@ -248,17 +248,19 @@ Aligned with Wayalabs agent posture (approved sources, human gates, no unattende
 
 ## Repo / deploy shape
 
+The app is [wayalabs/ai-factory](https://github.com/wayalabs/ai-factory) and serves the production Vercel project `ai-factory`. Factory SQL stays in this repository (`db/migrations/`) because Neon project `wayalabs` is shared with the lead engine.
+
 | Piece | Location | Host |
 |---|---|---|
-| Floor UI | `prototypes/ai-factory` (then `0xwaya/ai-factory`) | Vercel project `ai-factory` |
+| Floor UI | [wayalabs/ai-factory](https://github.com/wayalabs/ai-factory) | Vercel project `ai-factory` |
 | Control + hooks API | same app `src/app/api/**` | Vercel |
 | Workers | Vercel Workflow **or** separate worker service | start with Workflow / queue |
 | DB | Neon project `wayalabs` | shared with lead engine CRM |
-| Connectors | `src/lib/connectors/*` | in-process first |
+| Connectors | `src/lib/connectors/*` in wayalabs/ai-factory | in-process first |
 
-Promote to standalone repo when control plane + one live funnel are stable.
+### Env (ai-factory)
 
-### Env (additive)
+Set these on the `ai-factory` Vercel project. This repo's `.env.example` lists only variables the wayalabs.com site reads. `DATABASE_URL` is shared (lead engine here, factory there).
 
 ```
 FACTORY_MODE=sandbox|shadow|live
@@ -284,8 +286,8 @@ CRM reads `DATABASE_URL` only. Legacy `SUPABASE_*` keys are unused.
 ### Phase 0 — Contract freeze (this doc)
 
 - [x] Map mock agents → bots / connectors / proofs
-- [x] Freeze `ProofEvent` + `StepJob` TypeScript types in prototype (`prototypes/ai-factory/src/lib/factory/`)
-- [x] OpenAPI sketch for `/api/hooks/*` and `/api/factory/runs` (`prototypes/ai-factory/openapi/factory-v0.yaml`)
+- [x] Freeze `ProofEvent` + `StepJob` TypeScript types (`src/lib/factory/` in [wayalabs/ai-factory](https://github.com/wayalabs/ai-factory))
+- [x] OpenAPI sketch for `/api/hooks/*` and `/api/factory/runs` (`openapi/factory-v0.yaml` in [wayalabs/ai-factory](https://github.com/wayalabs/ai-factory))
 
 ### Phase 1 — Durable skeleton (no live side effects)
 
@@ -325,7 +327,8 @@ CRM reads `DATABASE_URL` only. Legacy `SUPABASE_*` keys are unused.
 
 - [ ] Customer onboarding: connect Shopify/Stripe OAuth
 - [ ] Per-tenant bot packs
-- [ ] Standalone `ai-factory` repo + billing
+- [x] Standalone repo: [wayalabs/ai-factory](https://github.com/wayalabs/ai-factory)
+- [ ] Billing
 
 ---
 
