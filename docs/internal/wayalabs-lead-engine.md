@@ -37,7 +37,7 @@ CRM tables are already applied (`contacts`, `leads`, `sourced_candidates`). SQL 
 
 To go live on Vercel:
 
-1. Copy the **pooled** connection string from Neon console → set `DATABASE_URL` on Vercel (wayalabs + ai-factory)
+1. Copy the **pooled** connection string from Neon console → set `DATABASE_URL` on Vercel for wayalabs and [ai-factory](https://github.com/wayalabs/ai-factory)
 2. Set `CRON_SECRET` (≥16 chars)
 3. CRM client uses `@neondatabase/serverless` + `DATABASE_URL` (already shipped)
 4. Optional toggles: `LEAD_SOURCE_SBA=0` or `LEAD_SOURCE_AI_INTENT=0` to disable a channel
