@@ -240,9 +240,9 @@ const es: typeof en = {
       },
     },
     "contact-form-to-ai-qualifier": {
-      title: "Cómo diseñar un experimento de calificación de leads con IA",
+      title: "Cómo diseñar un experimento de calificación de clientes potenciales nuevos con IA",
       excerpt:
-        "Un marco de alcance de proyecto para probar la captación estructurada de leads sin asumir mejoras de conversión ni actualizaciones autónomas del CRM.",
+        "Un marco de alcance de proyecto para probar la captación estructurada de clientes potenciales nuevos sin asumir mejoras de conversión ni actualizaciones autónomas del CRM.",
       category: "Chatbots de IA",
       readTime: "5 min de lectura",
       date: "22 ene 2026",
@@ -255,12 +255,12 @@ const es: typeof en = {
           "Define los campos de calificación antes del lanzamiento",
           "Mapea la captura de IA al esquema del CRM",
           "Incluye textos claros de privacidad y consentimiento",
-          "Audita la calidad de los leads cada mes",
+          "Audita la calidad de los clientes potenciales nuevos cada mes",
         ],
         metrics: [
-          "Conversión de lead a llamada",
+          "Conversión de cliente potencial a llamada",
           "Tiempo promedio de seguimiento",
-          "Proporción de leads calificados",
+          "Proporción de clientes potenciales calificados",
           "Velocidad del pipeline",
         ],
         takeaway:

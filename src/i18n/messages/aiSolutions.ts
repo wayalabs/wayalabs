@@ -219,13 +219,13 @@ const es: typeof en = {
     meta: {
       title: "Soluciones de IA",
       description:
-        "Sistemas de leads y plataformas para operadores locales. Los chatbots se entregan dentro de soluciones en producción. Los flujos agénticos y las integraciones de agentes se definen en el descubrimiento.",
+        "Sistemas de clientes potenciales nuevos y plataformas para operadores locales. Los chatbots se entregan dentro de soluciones en producción. Los flujos agénticos y las integraciones de agentes se definen en el descubrimiento.",
     },
     eyebrow: "Soluciones",
-    headingBefore: "Sistemas de leads, plataformas y",
+    headingBefore: "Sistemas de clientes potenciales nuevos, plataformas y",
     headingHighlight: "flujos agénticos",
     intro:
-      "Los chatbots se entregan dentro de sistemas de leads en producción. Los flujos agénticos y las integraciones de agentes se definen en el descubrimiento. Las marcas de clientes que se muestran son proyectos de clientes, no productos a la venta.",
+      "Los chatbots se entregan dentro de sistemas de clientes potenciales nuevos en producción. Los flujos agénticos y las integraciones de agentes se definen en el descubrimiento. Las marcas de clientes que se muestran son proyectos de clientes, no productos a la venta.",
     learnMorePrefix: "Más información sobre",
     architectureLabel: "Consideraciones de arquitectura",
     primaryServices: [
@@ -266,7 +266,7 @@ const es: typeof en = {
     ],
     cta: {
       title: "¿No estás seguro de cuál oferta te conviene?",
-      body: "Reserva una llamada de descubrimiento. Asociaremos el resultado que buscas con un sistema de leads o una plataforma a la medida, o con un no-go claro, antes de que alguien construya.",
+      body: "Reserva una llamada de descubrimiento. Asociaremos el resultado que buscas con un sistema de clientes potenciales nuevos o una plataforma a la medida, o con un no-go claro, antes de que alguien construya.",
     },
   },
   chatbots: {
@@ -292,7 +292,7 @@ const es: typeof en = {
       {
         title: "IA de asistente de ventas",
         description:
-          "Recopila las preguntas que el negocio elige y luego envía ese lead por correo y a un registro privado.",
+          "Recopila las preguntas que el negocio elige y luego envía ese cliente potencial nuevo por correo y a un registro privado.",
         industry: "SaaS B2B · Servicios profesionales · Servicios para el hogar",
       },
       {
@@ -329,7 +329,7 @@ const es: typeof en = {
     headingBefore: "Flujos agénticos,",
     headingHighlight: "definidos en el descubrimiento",
     intro:
-      "Implementamos flujos agénticos e integramos agentes, incluidos OpenClaw, Grok y entornos similares, cuando el alcance los incluye. No hay un paquete piloto de agentes independiente en nuestra escalera pública. Estos proyectos empiezan con el descubrimiento, igual que un sistema de leads o una plataforma.",
+      "Implementamos flujos agénticos e integramos agentes, incluidos OpenClaw, Grok y entornos similares, cuando el alcance los incluye. No hay un paquete piloto de agentes independiente en nuestra escalera pública. Estos proyectos empiezan con el descubrimiento, igual que un sistema de clientes potenciales nuevos o una plataforma.",
     useCasesEyebrow: "Ejemplos de direcciones",
     useCasesTitle: "Flujos que podemos definir",
     useCasesIntro:
@@ -368,7 +368,7 @@ const es: typeof en = {
     ],
     cta: {
       title: "Empieza con el descubrimiento",
-      body: "Si un flujo agéntico o una integración de agentes es el siguiente paso adecuado, lo incluimos en el alcance y lo desarrollamos dentro del proyecto: sistema de leads, plataforma o integración acotada.",
+      body: "Si un flujo agéntico o una integración de agentes es el siguiente paso adecuado, lo incluimos en el alcance y lo desarrollamos dentro del proyecto: sistema de clientes potenciales nuevos, plataforma o integración acotada.",
     },
   },
   integrations: {

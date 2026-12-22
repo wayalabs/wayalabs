@@ -88,23 +88,23 @@ const en = {
 
 const es: typeof en = {
   meta: {
-    title: "Descubrimiento, sistemas de leads y plataformas a la medida",
+    title: "Descubrimiento, sistemas de clientes potenciales nuevos y plataformas a la medida",
     description:
-      "Un sprint de descubrimiento de una semana, un sistema de leads y una plataforma a la medida, cada uno diseñado para el negocio y pensado para oficios y listados locales. Los precios se definen a la medida de cada negocio. Envía una consulta o reserva una llamada de descubrimiento para solicitar una cotización por escrito.",
+      "Un sprint de descubrimiento de una semana, un sistema de clientes potenciales nuevos y una plataforma a la medida, cada uno diseñado para el negocio y pensado para oficios y listados locales. Los precios se definen a la medida de cada negocio. Envía una consulta o reserva una llamada de descubrimiento para solicitar una cotización por escrito.",
   },
   jsonLdName: "Servicios de Wayalabs",
   hero: {
     eyebrow: "Servicios",
     titleLead: "Una sola escalera.",
     titleAccent: "A la medida del negocio.",
-    body: "Descubrimiento, un sistema de leads y una plataforma a la medida. Siempre la misma base; tu conocimiento, los campos de tu CRM y una tarea principal encima. Los precios se definen a la medida de cada negocio. Envía una consulta o reserva el descubrimiento y te compartimos una cotización por escrito.",
+    body: "Descubrimiento, un sistema de clientes potenciales nuevos y una plataforma a la medida. Siempre la misma base; tu conocimiento, los campos de tu CRM y una tarea principal encima. Los precios se definen a la medida de cada negocio. Envía una consulta o reserva el descubrimiento y te compartimos una cotización por escrito.",
   },
   whoFor: {
     heading: "Para quién es",
     rows: [
       {
         title: "Oficios y servicios locales",
-        body: "Cotizaciones, permisos, bandeja de ventas. Descubrimiento → sistema de leads.",
+        body: "Cotizaciones, permisos, bandeja de ventas. Descubrimiento → sistema de clientes potenciales nuevos.",
       },
       {
         title: "Listados y calendarios locales",
@@ -128,14 +128,14 @@ const es: typeof en = {
       ],
     },
     leadSystem: {
-      name: "Sistema de leads",
+      name: "Sistema de clientes potenciales nuevos",
       tag: "Fijo para el alcance acordado",
       summary:
         "Formulario o chat, correo, un CRM y una tarea programada, desarrollados a la medida del negocio. Un chat en el sitio de este tipo está hoy en producción para un cliente y se muestra aquí como prueba del trabajo.",
       includes: [
         "Un formulario de captación o un chat en el sitio.",
-        "Un correo al operador cuando llega un lead.",
-        "Un registro privado en el CRM para ese lead.",
+        "Un correo al operador cuando llega un cliente potencial nuevo.",
+        "Un registro privado en el CRM para ese cliente potencial nuevo.",
         "Una tarea programada aprobada por el operador.",
       ],
       proofLabel: "Patrón de Urban Stone",

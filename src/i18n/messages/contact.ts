@@ -81,19 +81,19 @@ const es: typeof en = {
     eyebrow: "Descubrimiento",
     titleLead: "Empieza con un",
     titleAccent: "sprint de descubrimiento",
-    body: "Cuéntanos el resultado que necesitas. Mapearemos los sistemas incluidos y excluidos, el límite de datos y si el siguiente paso es un sistema de leads o una plataforma, incluida la fecha de inicio más próxima si los proyectos simultáneos están completos. Los flujos agénticos se definen en el descubrimiento cuando encajan.",
+    body: "Cuéntanos el resultado que necesitas. Mapearemos los sistemas incluidos y excluidos, el límite de datos y si el siguiente paso es un sistema de clientes potenciales nuevos o una plataforma, incluida la fecha de inicio más próxima si los proyectos simultáneos están completos. Los flujos agénticos se definen en el descubrimiento cuando encajan.",
   },
   trust: [
     "Respuesta en 1 día hábil",
     "El descubrimiento termina con una decisión escrita de go o no-go",
-    "Sistemas de leads y plataformas después del descubrimiento",
+    "Sistemas de clientes potenciales nuevos y plataformas después del descubrimiento",
   ],
   email: { heading: "¿Prefieres el correo?" },
   booking: {
     heading: "Reserva directamente",
     open: "Abrir calendario",
     before: "Reserva el descubrimiento y luego revisa las",
-    link: "ofertas de sistema de leads y plataforma",
+    link: "ofertas de sistema de clientes potenciales nuevos y plataforma",
     after: ".",
   },
   form: {
@@ -102,7 +102,7 @@ const es: typeof en = {
     intentLabel: "¿Qué quieres construir?",
     intents: {
       discovery: { label: "Sprint de descubrimiento", description: "Una semana, go o no-go por escrito" },
-      "lead-system": { label: "Sistema de leads", description: "Formulario o chat, CRM, una tarea" },
+      "lead-system": { label: "Sistema de clientes potenciales nuevos", description: "Formulario o chat, CRM, una tarea" },
       platform: { label: "Plataforma a la medida", description: "Sitio, formularios, correo, almacén de datos" },
       chatbot: { label: "Chatbot de IA", description: "Chat en el sitio con traspaso a una persona" },
       agentic: {
