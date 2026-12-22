@@ -8,13 +8,18 @@ import { ArrowLeft, ArrowRight, Clock, FileDown } from "lucide-react";
 import { categoryColors, insightPosts, type InsightPost } from "@/lib/data/insights";
 import { InsightMarkdown } from "@/components/insights/InsightMarkdown";
 import { isSafeSitePath } from "@/lib/safe-url";
+import { getLocale } from "@/i18n/server";
+import { getDictionary } from "@/i18n/dictionary";
+import { localeMeta, localePath, locales } from "@/i18n/config";
+import { languageAlternates } from "@/i18n/metadata";
+import { localizeInsight } from "@/i18n/localize-insight";
 
 interface Props {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ lang: string; slug: string }>;
 }
 
 export function generateStaticParams() {
-  return insightPosts.map((post) => ({ slug: post.slug }));
+  return locales.flatMap((lang) => insightPosts.map((post) => ({ lang, slug: post.slug })));
 }
 
 function articleJsonLd(post: InsightPost) {
@@ -50,26 +55,40 @@ function articleJsonLd(post: InsightPost) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await getLocale(params);
   const { slug } = await params;
-  const post = insightPosts.find((item) => item.slug === slug);
+  const source = insightPosts.find((item) => item.slug === slug);
 
-  if (!post) {
+  if (!source) {
     return {};
   }
 
+  const post = localizeInsight(source, locale);
+  const ogLocale = localeMeta[locale].ogLocale;
+  // Posts with an English-only body keep the English page as the canonical.
+  const canonicalLocale = source.body ? "en" : locale;
+  const alternates = {
+    canonical: source.publishedAt
+      ? canonicalLocale === "en"
+        ? `${SITE_ORIGIN}/insights/${slug}`
+        : `${SITE_ORIGIN}${localePath(canonicalLocale, `/insights/${slug}`)}`
+      : localePath(canonicalLocale, `/insights/${slug}`),
+    ...(source.body ? {} : { languages: languageAlternates(`/insights/${slug}`) }),
+  };
+
   if (post.publishedAt) {
-    const canonical = `${SITE_ORIGIN}/insights/${slug}`;
+    const canonical = alternates.canonical;
     const authorName = post.authorProfile?.name ?? post.author ?? "Wayalabs";
     return {
       title: post.title,
       description: post.excerpt,
       keywords: post.tags,
       authors: [{ name: authorName }],
-      alternates: { canonical },
+      alternates,
       openGraph: {
         type: "article",
         siteName: "Wayalabs",
-        locale: "en_US",
+        locale: ogLocale,
         url: canonical,
         title: post.title,
         description: post.excerpt,
@@ -93,25 +112,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `/insights/${slug}` },
-    openGraph: pageOpenGraph(`/insights/${slug}`),
+    alternates,
+    openGraph: {
+      ...pageOpenGraph(alternates.canonical),
+      ...(locale === "en" ? {} : { locale: ogLocale }),
+    },
   };
 }
 
 export default async function InsightDetailPage({ params }: Props) {
+  const locale = await getLocale(params);
   const { slug } = await params;
-  const post = insightPosts.find((item) => item.slug === slug);
+  const source = insightPosts.find((item) => item.slug === slug);
 
-  if (!post) {
+  if (!source) {
     notFound();
   }
 
-  const accent = categoryColors[post.category] ?? post.accent;
+  const t = getDictionary(locale).insights;
+  const post = localizeInsight(source, locale);
+  const accent = categoryColors[source.category] ?? post.accent;
+  const showEnglishNote = locale !== "en" && Boolean(post.body);
   const pdfHref = post.pdfUrl && isSafeSitePath(post.pdfUrl) ? post.pdfUrl : undefined;
 
   return (
     <div className="min-h-screen">
-      {post.publishedAt ? (
+      {post.publishedAt && locale === "en" ? (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd(post)) }}
@@ -120,10 +146,10 @@ export default async function InsightDetailPage({ params }: Props) {
       <section className="py-20 px-6 grid-bg border-b border-[var(--border)]">
         <div className="max-w-4xl mx-auto">
           <Link
-            href="/insights"
+            href={localePath(locale, "/insights")}
             className="inline-flex items-center gap-2 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors mb-8"
           >
-            <ArrowLeft size={14} /> All Insights
+            <ArrowLeft size={14} /> {t.detail.allInsights}
           </Link>
 
           <span
@@ -137,7 +163,7 @@ export default async function InsightDetailPage({ params }: Props) {
           <p className="text-lg text-[var(--muted)] leading-relaxed mb-6">{post.excerpt}</p>
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--muted)]">
-            {post.author ? <span>By {post.author}</span> : null}
+            {post.author ? <span>{t.detail.by} {post.author}</span> : null}
             <span>{post.date}</span>
             <span className="flex items-center gap-1">
               <Clock size={11} /> {post.readTime}
@@ -147,7 +173,7 @@ export default async function InsightDetailPage({ params }: Props) {
                 href={pdfHref}
                 className="inline-flex items-center gap-1.5 text-[var(--foreground)] hover:opacity-80"
               >
-                <FileDown size={12} /> Download the PDF
+                <FileDown size={12} /> {t.detail.downloadPdf}
               </a>
             ) : null}
           </div>
@@ -156,23 +182,29 @@ export default async function InsightDetailPage({ params }: Props) {
 
       <section className="py-16 px-6">
         <article className="max-w-4xl mx-auto min-w-0 space-y-12 overflow-x-hidden">
+          {showEnglishNote ? (
+            <p className="text-xs text-[var(--muted)] px-4 py-2.5 rounded-xl border border-[var(--border)]">
+              {t.detail.englishBodyNote}
+            </p>
+          ) : null}
+
           <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)]">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-3">
-              Why this matters
+              {t.detail.whyThisMatters}
             </h2>
             <p className="leading-relaxed">{post.sections.context}</p>
           </div>
 
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-4">
-              Recommended approach
+              {t.detail.recommendedApproach}
             </h2>
             <p className="text-[var(--muted)] leading-relaxed">{post.sections.approach}</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)]">
-              <h2 className="text-sm font-semibold mb-4">Implementation checklist</h2>
+              <h2 className="text-sm font-semibold mb-4">{t.detail.implementationChecklist}</h2>
               <ul className="space-y-2.5">
                 {post.sections.checklist.map((item) => (
                   <li key={item} className="text-sm text-[var(--muted)] flex items-start gap-2.5">
@@ -184,7 +216,7 @@ export default async function InsightDetailPage({ params }: Props) {
             </div>
 
             <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)]">
-              <h2 className="text-sm font-semibold mb-4">Metrics to track</h2>
+              <h2 className="text-sm font-semibold mb-4">{t.detail.metricsToTrack}</h2>
               <ul className="space-y-2.5">
                 {post.sections.metrics.map((metric) => (
                   <li key={metric} className="text-sm text-[var(--muted)] flex items-start gap-2.5">
@@ -201,7 +233,7 @@ export default async function InsightDetailPage({ params }: Props) {
             style={{ borderColor: `${accent}55` }}
           >
             <h2 className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-2">
-              Key takeaway
+              {t.detail.keyTakeaway}
             </h2>
             <p className="leading-relaxed">{post.sections.takeaway}</p>
           </div>
@@ -209,13 +241,13 @@ export default async function InsightDetailPage({ params }: Props) {
           {post.body ? (
             <div className="pt-4 border-t border-[var(--border)]">
               <h2 className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-6">
-                Full brief
+                {t.detail.fullBrief}
               </h2>
               {pdfHref ? (
                 <p className="text-sm text-[var(--muted)] mb-8">
-                  A typographic PDF accompanies this brief, including charts, tables, and sources.{" "}
+                  {t.detail.pdfParagraph}{" "}
                   <a href={pdfHref} className="underline underline-offset-2 decoration-[var(--border)] hover:text-[var(--foreground)]">
-                    Download the typographic PDF
+                    {t.detail.pdfLink}
                   </a>
                   .
                 </p>
@@ -228,9 +260,9 @@ export default async function InsightDetailPage({ params }: Props) {
 
       <section className="py-20 px-6 border-t border-[var(--border)] bg-[var(--card)]">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Want this implemented in your stack?</h2>
+          <h2 className="text-3xl font-bold mb-4">{t.detail.ctaTitle}</h2>
           <p className="text-[var(--muted)] mb-8">
-            We can discuss a scoped project and its research, implementation, and evaluation needs.
+            {t.detail.ctaBody}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
@@ -239,16 +271,16 @@ export default async function InsightDetailPage({ params }: Props) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#f3f4f6] text-[#07080c] hover:bg-[#d7dbe3] font-semibold hover:opacity-90 transition-opacity"
             >
-              Book a discovery call <ArrowRight size={16} />
+              {getDictionary(locale).common.actions.bookCall} <ArrowRight size={16} />
             </Link>
             <Link
-              href="/offers"
+              href={localePath(locale, "/offers")}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-[var(--border)] text-sm font-medium hover:bg-[var(--card)] transition-colors"
             >
-              See offers
+              {getDictionary(locale).common.actions.seeOffers}
             </Link>
           </div>
-          <NewCustomerNote centered />
+          <NewCustomerNote locale={locale} centered />
         </div>
       </section>
     </div>

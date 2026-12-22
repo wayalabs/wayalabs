@@ -1,58 +1,30 @@
 import type { Metadata } from "next";
-import { pageOpenGraph } from "@/lib/seo";
 import Link from "next/link";
 import { CAL_BOOKING_URL } from "@/lib/booking";
 import { NewCustomerNote } from "@/components/offers/NewCustomerNote";
-import { discoveryCreditSentence } from "@/lib/data/offers";
+import { getLocale } from "@/i18n/server";
+import { getDictionary } from "@/i18n/dictionary";
+import { localePath } from "@/i18n/config";
+import { pageMetadata } from "@/i18n/metadata";
 import { Plug, CheckCircle, ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "AI Integrations",
-  description:
-    `Research and development for AI integrations, with project-specific scope, access boundaries, and deployment status stated explicitly. ${discoveryCreditSentence}`,
-  alternates: { canonical: "/ai-solutions/integrations" },
-  openGraph: pageOpenGraph("/ai-solutions/integrations"),
-};
+type Props = { params: Promise<{ lang: string }> };
 
-const capabilities = [
-  "Existing API and identity boundaries",
-  "Data flow and retention requirements",
-  "Provider timeouts and usage metering",
-  "Structured output validation",
-  "Evaluation and failure handling",
-  "Operational monitoring requirements",
-];
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await getLocale(params);
+  const dict = getDictionary(locale);
+  const t = dict.aiSolutions.integrations;
+  return pageMetadata(locale, "/ai-solutions/integrations", {
+    title: t.meta.title,
+    description: `${t.meta.description} ${dict.common.pricing.sentence}`,
+  });
+}
 
-const useCases = [
-  {
-    title: "CRM + AI Intelligence",
-    description:
-      "An integration study could assess whether approved CRM data supports draft summaries or suggestions, with permissions and human review defined first.",
-    industry: "Sales · RevOps · Customer Success",
-  },
-  {
-    title: "Document Intelligence",
-    description:
-      "A retrieval prototype could test a bounded, approved document set. Access control, citation behavior, and retention need project-specific validation.",
-    industry: "Legal · Finance · Operations",
-  },
-  {
-    title: "API + LLM Orchestration",
-    description:
-      "An orchestration prototype could call explicitly permitted APIs and validate structured responses. It does not guarantee factual correctness or safe external actions.",
-    industry: "SaaS · Platforms · Enterprises",
-  },
-];
-
-const architectureAreas = [
-  "Python · Flask · Socket.IO · LangGraph (CEO R&D prototype)",
-  "Next.js · React · TypeScript · Tailwind CSS (Wayalabs site)",
-  "Provider selection and pricing verified per deployment",
-  "Identity, retention, and egress boundaries defined per project",
-  "Acceptance checks and operational monitoring agreed before release",
-];
-
-export default function IntegrationsPage() {
+export default async function IntegrationsPage({ params }: Props) {
+  const locale = await getLocale(params);
+  const dict = getDictionary(locale);
+  const c = dict.common;
+  const t = dict.aiSolutions.integrations;
   return (
     <div className="min-h-screen">
       {/* Hero */}
@@ -63,17 +35,15 @@ export default function IntegrationsPage() {
               <Plug size={22} className="text-[#f3f4f6]" />
             </div>
             <span className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)]">
-              Integrations · R&D
+              {t.badge}
             </span>
           </div>
           <h1 className="text-5xl font-bold tracking-tight mb-5 max-w-3xl">
-            Integration architecture, scoped to{" "}
-            <span className="gradient-text">your existing systems</span>
+            {t.headingBefore}{" "}
+            <span className="gradient-text">{t.headingHighlight}</span>
           </h1>
           <p className="text-lg text-[var(--muted)] max-w-2xl leading-relaxed mb-10">
-            Currently under research and development. Prototype capabilities, stack
-            choices, and deployment status depend on each system and its access
-            constraints; no integration or reliability result is implied here.
+            {t.intro}
           </p>
         </div>
       </section>
@@ -82,11 +52,11 @@ export default function IntegrationsPage() {
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-3">
-            R&D Directions
+            {t.useCasesEyebrow}
           </p>
-          <h2 className="text-3xl font-bold mb-12">Integration patterns to evaluate</h2>
+          <h2 className="text-3xl font-bold mb-12">{t.useCasesTitle}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {useCases.map(({ title, description, industry }) => (
+            {t.useCases.map(({ title, description, industry }) => (
               <div key={title} className="p-7 rounded-2xl border border-[var(--border)] bg-[var(--card)]">
                 <h3 className="text-lg font-semibold mb-3">{title}</h3>
                 <p className="text-sm text-[var(--muted)] leading-relaxed mb-5">{description}</p>
@@ -105,11 +75,11 @@ export default function IntegrationsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-3">
-                Design considerations
+                {t.designEyebrow}
               </p>
-              <h2 className="text-2xl font-bold mb-6">Boundaries before connectivity</h2>
+              <h2 className="text-2xl font-bold mb-6">{t.designTitle}</h2>
               <ul className="space-y-3">
-                {capabilities.map((cap) => (
+                {t.capabilities.map((cap) => (
                   <li key={cap} className="flex items-start gap-2.5 text-sm text-[var(--muted)]">
                     <CheckCircle size={15} className="text-[#f3f4f6] mt-0.5 flex-shrink-0" />
                     {cap}
@@ -119,11 +89,11 @@ export default function IntegrationsPage() {
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-3">
-                Technology in current work
+                {t.techEyebrow}
               </p>
-              <h2 className="text-2xl font-bold mb-6">Separate stacks, separate projects</h2>
+              <h2 className="text-2xl font-bold mb-6">{t.techTitle}</h2>
               <ul className="space-y-3">
-                {architectureAreas.map((item) => (
+                {t.architectureAreas.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-[var(--muted)]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#f3f4f6] mt-1.5 flex-shrink-0" />
                     {item}
@@ -138,10 +108,9 @@ export default function IntegrationsPage() {
       {/* CTA */}
       <section className="py-20 px-6">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Start with system boundaries</h2>
+          <h2 className="text-3xl font-bold mb-4">{t.cta.title}</h2>
           <p className="text-[var(--muted)] mb-8">
-            Share the systems involved and the access they require. We can discuss a
-            research scope, integration risks, and how to test a candidate safely.
+            {t.cta.body}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
@@ -150,16 +119,16 @@ export default function IntegrationsPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#f3f4f6] text-[#07080c] hover:bg-[#d7dbe3] font-semibold hover:opacity-90 transition-opacity"
             >
-              Book a discovery call <ArrowRight size={16} />
+              {c.actions.bookCall} <ArrowRight size={16} />
             </Link>
             <Link
-              href="/offers"
+              href={localePath(locale, "/offers")}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-[var(--border)] text-sm font-medium hover:bg-[var(--card)] transition-colors"
             >
-              See offers
+              {c.actions.seeOffers}
             </Link>
           </div>
-          <NewCustomerNote centered />
+          <NewCustomerNote locale={locale} centered />
         </div>
       </section>
     </div>

@@ -1,50 +1,30 @@
 import type { Metadata } from "next";
-import { pageOpenGraph } from "@/lib/seo";
 import Link from "next/link";
 import { CAL_BOOKING_URL } from "@/lib/booking";
 import { NewCustomerNote } from "@/components/offers/NewCustomerNote";
-import { discoveryCreditSentence } from "@/lib/data/offers";
+import { getLocale } from "@/i18n/server";
+import { getDictionary } from "@/i18n/dictionary";
+import { localePath } from "@/i18n/config";
+import { pageMetadata } from "@/i18n/metadata";
 import { MessageSquare, CheckCircle, ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "AI Chatbots",
-  description:
-    `Custom chatbots are live, grounded in approved sources, with a human handoff. ${discoveryCreditSentence}`,
-  alternates: { canonical: "/ai-solutions/chatbots" },
-  openGraph: pageOpenGraph("/ai-solutions/chatbots"),
-};
+type Props = { params: Promise<{ lang: string }> };
 
-const capabilities = [
-  "Approved knowledge sources",
-  "Human escalation boundaries",
-  "Representative evaluation questions",
-  "Data access and retention scope",
-  "Failure and fallback behavior",
-  "Deployment-specific operational review",
-];
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await getLocale(params);
+  const dict = getDictionary(locale);
+  const t = dict.aiSolutions.chatbots;
+  return pageMetadata(locale, "/ai-solutions/chatbots", {
+    title: t.meta.title,
+    description: `${t.meta.description} ${dict.common.pricing.sentence}`,
+  });
+}
 
-const useCases = [
-  {
-    title: "Customer Support AI",
-    description:
-      "Answers from the sources the business approves, then hands the conversation to a person when the question is outside that scope.",
-    industry: "E-commerce · SaaS · Local Services",
-  },
-  {
-    title: "Sales Assistant AI",
-    description:
-      "Collects the questions the business chooses, then sends that lead to email and a private record.",
-    industry: "B2B SaaS · Professional Services · Home Services",
-  },
-  {
-    title: "Onboarding Assistant",
-    description:
-      "Walks a user through the setup material the business approves, and escalates when the answer is not in that material.",
-    industry: "SaaS · Platforms · Marketplaces",
-  },
-];
-
-export default function ChatbotsPage() {
+export default async function ChatbotsPage({ params }: Props) {
+  const locale = await getLocale(params);
+  const dict = getDictionary(locale);
+  const c = dict.common;
+  const t = dict.aiSolutions.chatbots;
   return (
     <div className="min-h-screen">
       {/* Hero */}
@@ -55,17 +35,15 @@ export default function ChatbotsPage() {
               <MessageSquare size={22} className="text-[#d7dbe3]" />
             </div>
             <span className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)]">
-              Conversational AI · Live
+              {t.badge}
             </span>
           </div>
           <h1 className="text-5xl font-bold tracking-tight mb-5 max-w-3xl">
-            A chatbot custom built around{" "}
-            <span className="gradient-text">sources and a handoff</span>
+            {t.headingBefore}{" "}
+            <span className="gradient-text">{t.headingHighlight}</span>
           </h1>
           <p className="text-lg text-[var(--muted)] max-w-2xl leading-relaxed mb-10">
-            On-site chat is live for a client and still being improved. A new chatbot
-            is custom built for the business. The client brand is shown as proof of work.
-            No support rate or response time is claimed.
+            {t.intro}
           </p>
         </div>
       </section>
@@ -74,11 +52,11 @@ export default function ChatbotsPage() {
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-3">
-            What a custom chatbot includes
+            {t.useCasesEyebrow}
           </p>
-          <h2 className="text-3xl font-bold mb-12">Workflows built for the business</h2>
+          <h2 className="text-3xl font-bold mb-12">{t.useCasesTitle}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {useCases.map(({ title, description, industry }) => (
+            {t.useCases.map(({ title, description, industry }) => (
               <div key={title} className="p-7 rounded-2xl border border-[var(--border)] bg-[var(--card)]">
                 <h3 className="text-lg font-semibold mb-3">{title}</h3>
                 <p className="text-sm text-[var(--muted)] leading-relaxed mb-5">{description}</p>
@@ -97,16 +75,15 @@ export default function ChatbotsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-3">
-                Design considerations
+                {t.designEyebrow}
               </p>
-              <h2 className="text-3xl font-bold mb-6">Scope before integration</h2>
+              <h2 className="text-3xl font-bold mb-6">{t.designTitle}</h2>
               <p className="text-[var(--muted)] leading-relaxed">
-                Each chatbot is scoped to the business: the sources it may use, when a
-                person takes over, and what happens if the model call fails.
+                {t.designBody}
               </p>
             </div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {capabilities.map((cap) => (
+              {t.capabilities.map((cap) => (
                 <li key={cap} className="flex items-start gap-2.5 text-sm text-[var(--muted)]">
                   <CheckCircle size={15} className="text-[#d7dbe3] mt-0.5 flex-shrink-0" />
                   {cap}
@@ -120,10 +97,9 @@ export default function ChatbotsPage() {
       {/* CTA */}
       <section className="py-20 px-6">
         <div className="max-w-2xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-4">Scope a chatbot for the business</h2>
+              <h2 className="text-3xl font-bold mb-4">{t.cta.title}</h2>
           <p className="text-[var(--muted)] mb-8">
-            Bring the sources it should use and the point where a person takes over.
-            The build is custom, and the same approach is available for your business.
+            {t.cta.body}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
@@ -132,16 +108,16 @@ export default function ChatbotsPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#f3f4f6] text-[#07080c] hover:bg-[#d7dbe3] font-semibold hover:opacity-90 transition-opacity"
             >
-              Book a discovery call <ArrowRight size={16} />
+              {c.actions.bookCall} <ArrowRight size={16} />
             </Link>
             <Link
-              href="/offers"
+              href={localePath(locale, "/offers")}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-[var(--border)] text-sm font-medium hover:bg-[var(--card)] transition-colors"
             >
-              See offers
+              {c.actions.seeOffers}
             </Link>
           </div>
-          <NewCustomerNote centered />
+          <NewCustomerNote locale={locale} centered />
         </div>
       </section>
     </div>

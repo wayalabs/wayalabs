@@ -9,7 +9,7 @@ import { insights } from "./messages/insights";
 import { lab } from "./messages/lab";
 import { legal } from "./messages/legal";
 import { offers } from "./messages/offers";
-import { process } from "./messages/process";
+import { processPage } from "./messages/process";
 
 /**
  * Every section is authored as `{ en, es }` with `es: typeof en`, so a missing
@@ -22,7 +22,7 @@ export const dictionaries = {
     common: common.en,
     home: home.en,
     offers: offers.en,
-    process: process.en,
+    process: processPage.en,
     about: about.en,
     contact: contact.en,
     legal: legal.en,
@@ -35,7 +35,7 @@ export const dictionaries = {
     common: common.es,
     home: home.es,
     offers: offers.es,
-    process: process.es,
+    process: processPage.es,
     about: about.es,
     contact: contact.es,
     legal: legal.es,

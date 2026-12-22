@@ -1,22 +1,35 @@
 import type { Metadata } from "next";
-import { pageOpenGraph } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import { insightPosts, categoryColors } from "@/lib/data/insights";
 import { NewCustomerNote } from "@/components/offers/NewCustomerNote";
-import { discoveryCreditSentence } from "@/lib/data/offers";
+import { getLocale } from "@/i18n/server";
+import { getDictionary } from "@/i18n/dictionary";
+import { localePath } from "@/i18n/config";
+import { pageMetadata } from "@/i18n/metadata";
+import { localizeInsight } from "@/i18n/localize-insight";
 
-export const metadata: Metadata = {
-  title: "AI Insights",
-  description:
-    `Practical guides from Wayalabs, an AI solutions studio. ${discoveryCreditSentence}`,
-  alternates: { canonical: "/insights" },
-  openGraph: pageOpenGraph("/insights"),
-};
+type Props = { params: Promise<{ lang: string }> };
 
-export default function InsightsPage() {
-  const [featured, ...rest] = insightPosts;
-  const accent = categoryColors[featured.category] ?? "#d7dbe3";
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await getLocale(params);
+  const dictionary = getDictionary(locale);
+  return pageMetadata(locale, "/insights", {
+    title: dictionary.insights.meta.title,
+    description: `${dictionary.insights.meta.descriptionPrefix} ${dictionary.common.pricing.sentence}`,
+  });
+}
+
+export default async function InsightsPage({ params }: Props) {
+  const locale = await getLocale(params);
+  const t = getDictionary(locale).insights;
+  const [featuredSource, ...restSource] = insightPosts;
+  const featured = localizeInsight(featuredSource, locale);
+  const rest = restSource.map((post) => ({
+    post: localizeInsight(post, locale),
+    color: categoryColors[post.category] ?? "#d7dbe3",
+  }));
+  const accent = categoryColors[featuredSource.category] ?? "#d7dbe3";
 
   return (
     <div className="min-h-screen">
@@ -24,15 +37,14 @@ export default function InsightsPage() {
       <section className="py-24 px-6 grid-bg border-b border-[var(--border)]">
         <div className="max-w-7xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-4">
-            Insights
+            {t.list.eyebrow}
           </p>
           <h1 className="text-5xl font-bold tracking-tight mb-5 max-w-2xl">
-            Practical AI,{" "}
-            <span className="gradient-text">zero fluff</span>
+            {t.list.headingBefore}{" "}
+            <span className="gradient-text">{t.list.headingAccent}</span>
           </h1>
           <p className="text-lg text-[var(--muted)] max-w-xl leading-relaxed">
-            Technical guides, case breakdowns, and production patterns from building
-            real AI systems. Written for engineers and operators, not audiences.
+            {t.list.intro}
           </p>
         </div>
       </section>
@@ -41,7 +53,7 @@ export default function InsightsPage() {
       <section className="py-16 px-6 border-b border-[var(--border)]">
         <div className="max-w-7xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-6">
-            Latest
+            {t.list.latest}
           </p>
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 p-8 rounded-2xl border border-[var(--border)] bg-[var(--card)]">
             <div className="lg:col-span-3 flex flex-col justify-between">
@@ -63,11 +75,11 @@ export default function InsightsPage() {
                   </span>
                 </div>
                 <Link
-                  href={`/insights/${featured.slug}`}
+                  href={localePath(locale, `/insights/${featured.slug}`)}
                   className="text-sm font-medium flex items-center gap-1 hover:gap-2 transition-all"
                   style={{ color: accent }}
                 >
-                  Read article <ArrowRight size={14} />
+                  {t.list.readArticle} <ArrowRight size={14} />
                 </Link>
               </div>
             </div>
@@ -78,7 +90,7 @@ export default function InsightsPage() {
             >
               <div className="text-center p-6">
                 <div className="text-5xl font-bold gradient-text mb-2">{featured.readTime.split(" ")[0]}</div>
-                <div className="text-xs text-[var(--muted)]">min read</div>
+                <div className="text-xs text-[var(--muted)]">{t.list.minRead}</div>
               </div>
             </div>
           </div>
@@ -89,8 +101,7 @@ export default function InsightsPage() {
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {rest.map((post) => {
-              const color = categoryColors[post.category] ?? "#d7dbe3";
+            {rest.map(({ post, color }) => {
               return (
                 <article
                   key={post.slug}
@@ -112,11 +123,11 @@ export default function InsightsPage() {
                       </span>
                     </div>
                     <Link
-                      href={`/insights/${post.slug}`}
+                      href={localePath(locale, `/insights/${post.slug}`)}
                       className="text-xs font-medium flex items-center gap-0.5 group-hover:gap-1.5 transition-all"
                       style={{ color }}
                     >
-                      Read <ArrowRight size={12} />
+                      {t.list.read} <ArrowRight size={12} />
                     </Link>
                   </div>
                 </article>
@@ -129,25 +140,25 @@ export default function InsightsPage() {
       {/* Subscribe CTA */}
       <section className="py-20 px-6 border-t border-[var(--border)] bg-[var(--card)]">
         <div className="max-w-xl mx-auto text-center">
-          <h2 className="text-2xl font-bold mb-3">Get new posts in your inbox</h2>
+          <h2 className="text-2xl font-bold mb-3">{t.list.subscribeTitle}</h2>
           <p className="text-[var(--muted)] text-sm mb-6">
-            Practical AI content, published when there&apos;s something worth saying — typically 2–3 posts a month.
+            {t.list.subscribeBlurb}
           </p>
           <form className="flex gap-3">
             <input
               type="email"
               required
-              placeholder="you@company.com"
+              placeholder={t.list.emailPlaceholder}
               className="flex-1 px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm focus:outline-none focus:border-[#d7dbe3] transition-colors"
             />
             <button
               type="submit"
               className="px-5 py-2.5 rounded-xl bg-[#f3f4f6] text-[#07080c] hover:bg-[#d7dbe3] text-sm font-medium hover:opacity-90 transition-opacity whitespace-nowrap"
             >
-              Subscribe
+              {t.list.subscribe}
             </button>
           </form>
-          <NewCustomerNote centered />
+          <NewCustomerNote locale={locale} centered />
         </div>
       </section>
     </div>

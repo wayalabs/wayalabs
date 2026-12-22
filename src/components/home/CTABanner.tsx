@@ -1,9 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { CAL_BOOKING_URL } from "@/lib/booking";
+import { localePath, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
 import { NewCustomerNote } from "@/components/offers/NewCustomerNote";
 
-export default function CTABanner() {
+export default function CTABanner({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).home.cta;
   return (
     <section className="py-24 px-6">
       <div className="max-w-4xl mx-auto">
@@ -26,15 +29,14 @@ export default function CTABanner() {
           {/* Content */}
           <div className="relative px-8 py-16 text-center">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-4">
-              Discovery
+              {t.eyebrow}
             </p>
             <h2 className="text-4xl sm:text-5xl font-bold tracking-tight mb-5">
-              Scope the lead system or platform{" "}
-              <span className="gradient-text">before anyone builds</span>
+              {t.titleLead}{" "}
+              <span className="gradient-text">{t.titleAccent}</span>
             </h2>
             <p className="text-[var(--muted)] max-w-xl mx-auto mb-10 leading-relaxed">
-              One week. Outcome, systems in and out, data boundary, go or no-go.
-              Built for local trade operators and local listings — not agent pilots.
+              {t.body}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -45,20 +47,20 @@ export default function CTABanner() {
                 size="lg"
                 variant="primary"
               >
-                Book a discovery call
+                {t.primary}
                 <ArrowRight size={16} />
               </ButtonLink>
-              <ButtonLink href="/offers" size="lg" variant="secondary">
-                See lead system and platform
+              <ButtonLink href={localePath(locale, "/offers")} size="lg" variant="secondary">
+                {t.secondary}
               </ButtonLink>
             </div>
 
             <div className="mt-12 flex flex-wrap justify-center gap-8 text-xs text-[var(--muted)]">
-              <span>Written brief</span>
-              <span>Named systems</span>
-              <span>Go or no-go</span>
+              {t.badges.map((badge) => (
+                <span key={badge}>{badge}</span>
+              ))}
             </div>
-            <NewCustomerNote centered />
+            <NewCustomerNote locale={locale} centered />
           </div>
         </div>
       </div>

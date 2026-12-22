@@ -1,51 +1,33 @@
 import Link from "next/link";
 import { ClipboardList, MessageSquare, LayoutTemplate, ArrowRight } from "lucide-react";
+import { localePath, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
 
-const offerings = [
-  {
-    icon: ClipboardList,
-    title: "Discovery sprint",
-    description:
-      "One week. Written brief and a go or no-go. Fee credited in full on a lead system or platform build within 60 days.",
-    href: "/offers",
-    accent: "#d7dbe3",
-    focus: ["Outcome and systems map", "Data boundary", "Named next build"],
-  },
-  {
-    icon: MessageSquare,
-    title: "Lead system",
-    description:
-      "Intake or chat, email, CRM, and one approved job — the Urban Stone pattern, custom for the business.",
-    href: "/offers",
-    accent: "#c5cad3",
-    focus: ["Form or on-site chat", "Private CRM", "One scheduled job"],
-  },
-  {
-    icon: LayoutTemplate,
-    title: "Platform build",
-    description:
-      "Site, forms, email, data store, and operator handoff — the Queen City Soundboard pattern, custom for the business.",
-    href: "/offers",
-    accent: "#f3f4f6",
-    focus: ["Public site and forms", "Operator data store", "Runnable handoff"],
-  },
+const offeringStyles = [
+  { icon: ClipboardList, accent: "#d7dbe3" },
+  { icon: MessageSquare, accent: "#c5cad3" },
+  { icon: LayoutTemplate, accent: "#f3f4f6" },
 ];
 
-export default function ServicesGrid() {
+export default function ServicesGrid({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).home.services;
+  const offerings = t.offerings.map((offer, i) => ({
+    ...offer,
+    ...offeringStyles[i],
+    href: localePath(locale, "/offers"),
+  }));
   return (
     <section className="py-24 px-6 bg-[var(--card)]">
       <div className="max-w-7xl mx-auto">
         <div className="mb-14 max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-3">
-            What we sell
+            {t.eyebrow}
           </p>
           <h2 className="text-4xl font-bold tracking-tight mb-4">
-            Discovery, then a lead system or platform
+            {t.title}
           </h2>
           <p className="text-[var(--muted)] leading-relaxed">
-            One commercial ladder. Chatbots ship inside lead systems when the brief
-            calls for them. Agentic workflows and agent integrations are scoped in
-            discovery into the named build.
+            {t.body}
           </p>
         </div>
 
@@ -81,7 +63,7 @@ export default function ServicesGrid() {
                 className="text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all"
                 style={{ color: accent }}
               >
-                See offers <ArrowRight size={14} />
+                {t.seeOffers} <ArrowRight size={14} />
               </span>
             </Link>
           ))}

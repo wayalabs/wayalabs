@@ -1,79 +1,31 @@
 import type { Metadata } from "next";
-import { pageOpenGraph } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { NewCustomerNote } from "@/components/offers/NewCustomerNote";
-import { discoveryCreditSentence } from "@/lib/data/offers";
+import { localePath } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
+import { pageMetadata } from "@/i18n/metadata";
+import { getLocale } from "@/i18n/server";
 
-export const metadata: Metadata = {
-  title: "About Wayalabs",
-  description:
-    `Wayalabs builds lead systems for local trade and platforms for local listings. Agentic workflows and agent integrations are scoped in discovery. ${discoveryCreditSentence}`,
-  alternates: { canonical: "/about" },
-  openGraph: pageOpenGraph("/about"),
-};
+type Props = { params: Promise<{ lang: string }> };
 
-const values = [
-  {
-    title: "Outcomes over features",
-    description:
-      "We measure success by what changed in your business — not by lines of code or model version numbers.",
-  },
-  {
-    title: "Reliability over novelty",
-    description:
-      "Reliability is evaluated against project-specific acceptance criteria, failure modes, and operational boundaries.",
-  },
-  {
-    title: "Speed without shortcuts",
-    description:
-      "Iterate in reviewable steps without skipping architecture, safety, or testing.",
-  },
-  {
-    title: "Strategy then execution",
-    description:
-      "Every engagement begins with a clear outcome. We won't start building until we agree on what success looks like.",
-  },
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await getLocale(params);
+  return pageMetadata(locale, "/about", getDictionary(locale).about.meta);
+}
+
+const workStyles = [
+  { url: "urbanstone.co", accent: "#d7dbe3" },
+  { url: "queencitysoundboard.com", accent: "#c5cad3" },
+  { url: "", accent: "#d7dbe3" },
+  { url: "", accent: "#f3f4f6" },
 ];
 
-const work = [
-  {
-    name: "Urban Stone Collective",
-    type: "Lead system · live client",
-    url: "urbanstone.co",
-    accent: "#d7dbe3",
-  },
-  {
-    name: "Queen City Soundboard",
-    type: "Platform · live client",
-    url: "queencitysoundboard.com",
-    accent: "#c5cad3",
-  },
-  {
-    name: "Grok operator environments",
-    type: "Studio research · internal workflow",
-    url: "",
-    accent: "#d7dbe3",
-  },
-  {
-    name: "OpenClaw, private Echo runtime",
-    type: "Studio research · private runtime",
-    url: "",
-    accent: "#f3f4f6",
-  },
-];
-
-const stack = [
-  "Wayalabs site: Next.js 16 · React 19 · TypeScript · Tailwind CSS 4",
-  "Urban Stone: Next.js 15 Pages · Onyx on Ollama · Resend to sales@ · permit lead-sourcer · private Supabase CRM",
-  "Queen City Soundboard: Next.js 16 App Router · Supabase · Vercel",
-  "Operator sessions: Grok, one checkout per project, Python venv where the runtime needs it",
-  "CEO Orchestrator R&D: Python · Flask · Socket.IO · LangGraph",
-  "CEO job state: SQLite durable queue · single worker process",
-  "CEO model calls: configured provider · verified pricing · usage reservations",
-];
-
-export default function AboutPage() {
+export default async function AboutPage({ params }: Props) {
+  const locale = await getLocale(params);
+  const dict = getDictionary(locale);
+  const t = dict.about;
+  const work = t.work.items.map((item, i) => ({ ...item, ...workStyles[i] }));
   return (
     <div className="min-h-screen">
       {/* Header */}
@@ -81,28 +33,20 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-4">
-              About
+              {t.hero.eyebrow}
             </p>
             <h1 className="text-5xl font-bold tracking-tight mb-6">
-              Lead systems and platforms for{" "}
-              <span className="gradient-text">operators who need leads.</span>
+              {t.hero.titleLead}{" "}
+              <span className="gradient-text">{t.hero.titleAccent}</span>
             </h1>
             <p className="text-lg text-[var(--muted)] leading-relaxed">
-              Wayalabs builds lead systems for local trade and platforms for local
-              listings. Chatbots ship inside those builds. Agentic workflows and agent
-              integrations (OpenClaw, Grok, and similar) are scoped in discovery. Client
-              brands shown here are client projects, not our products.
+              {t.hero.body}
             </p>
           </div>
 
           {/* What we are */}
           <div className="space-y-4">
-            {[
-              { label: "What we are", value: "A focused studio exploring AI architecture, implementation, and evaluation." },
-              { label: "What we explore", value: "AI application architecture, agent orchestration, and scoped workflow prototypes." },
-              { label: "How we scope", value: "Start with system boundaries, data access, failure handling, and testable acceptance criteria." },
-              { label: "What is not implied", value: "A prototype or architecture study does not by itself mean production deployment, measured impact, or autonomous operation." },
-            ].map(({ label, value }) => (
+            {t.hero.facts.map(({ label, value }) => (
               <div key={label} className="p-5 rounded-xl border border-[var(--border)] bg-[var(--card)]">
                 <p className="text-xs font-semibold text-[var(--muted)] uppercase tracking-widest mb-1">{label}</p>
                 <p className="text-sm leading-relaxed">{value}</p>
@@ -117,12 +61,12 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto">
           <div className="mb-12">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-3">
-              Our Values
+              {t.values.eyebrow}
             </p>
-            <h2 className="text-3xl font-bold">What drives every engagement</h2>
+            <h2 className="text-3xl font-bold">{t.values.title}</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {values.map(({ title, description }) => (
+            {t.values.items.map(({ title, description }) => (
               <div
                 key={title}
                 className="p-7 rounded-2xl border border-[var(--border)] bg-[var(--card)] relative overflow-hidden"
@@ -146,12 +90,12 @@ export default function AboutPage() {
           <div className="flex items-end justify-between mb-10">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-2">
-                Selected Work
+                {t.work.eyebrow}
               </p>
-              <h2 className="text-2xl font-bold">Projects and explorations</h2>
+              <h2 className="text-2xl font-bold">{t.work.title}</h2>
             </div>
-            <Link href="/case-studies" className="text-sm text-[#d7dbe3] hover:opacity-80 transition-opacity">
-              Full case studies →
+            <Link href={localePath(locale, "/case-studies")} className="text-sm text-[#d7dbe3] hover:opacity-80 transition-opacity">
+              {t.work.allCases}
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -186,12 +130,12 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto">
           <div className="mb-10">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-2">
-              Technology
+              {t.stack.eyebrow}
             </p>
-            <h2 className="text-2xl font-bold">Technology in current work</h2>
+            <h2 className="text-2xl font-bold">{t.stack.title}</h2>
           </div>
           <div className="flex flex-wrap gap-3">
-            {stack.map((item) => (
+            {t.stack.items.map((item) => (
               <span
                 key={item}
                 className="text-sm border border-[var(--border)] rounded-full px-4 py-1.5 text-[var(--muted)] bg-[var(--card)]"
@@ -206,26 +150,23 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="py-20 px-6 border-t border-[var(--border)] bg-[var(--card)]">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Work with us</h2>
-          <p className="text-[var(--muted)] mb-8">
-            We take on a limited number of builds at a time. Start with discovery toward a
-            lead system, platform, or discovery-scoped agentic workflow.
-          </p>
+          <h2 className="text-3xl font-bold mb-4">{t.cta.title}</h2>
+          <p className="text-[var(--muted)] mb-8">{t.cta.body}</p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
-              href="/contact"
+              href={localePath(locale, "/contact")}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#f3f4f6] text-[#07080c] hover:bg-[#d7dbe3] font-semibold hover:opacity-90 transition-opacity"
             >
-              Book discovery <ArrowRight size={16} />
+              {t.cta.book} <ArrowRight size={16} />
             </Link>
             <Link
-              href="/offers"
+              href={localePath(locale, "/offers")}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-[var(--border)] text-sm font-medium hover:bg-[var(--card)] transition-colors"
             >
-              See offers
+              {dict.common.actions.seeOffers}
             </Link>
           </div>
-          <NewCustomerNote centered />
+          <NewCustomerNote locale={locale} centered />
         </div>
       </section>
     </div>

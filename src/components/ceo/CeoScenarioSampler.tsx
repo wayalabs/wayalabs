@@ -3,48 +3,21 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
+import { localePath, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionary";
 
-const turns = [
-  {
-    role: "INTAKE",
-    title: "A structured scenario enters the graph",
-    text: "The dashboard collects explicit company context, budget, timeline, and objectives. Incomplete inputs are rejected before analysis starts. This walkthrough uses a fictional small-business scenario; it is not a live execution.",
-  },
-  {
-    role: "PROMPT EXPERT → CEO",
-    title: "Interpret intent and choose a route",
-    text: "A Prompt Expert structures the request. CEO routing produces an objective-linked dispatch plan so only relevant directors and specialists are selected, rather than running every role by default.",
-  },
-  {
-    role: "CTO",
-    title: "Review the execution baseline",
-    text: "CTO review follows CEO routing. It checks technical scope and assumptions before selected domain agents continue. Additional directors run only when the requested objectives call for them.",
-  },
-  {
-    role: "DIRECTORS + SPECIALISTS",
-    title: "Run selected work in sequence",
-    text: "Selected LangGraph nodes produce scenario-specific analysis. Durable jobs expose queued, running, completed, failed, or interrupted status; a restart does not silently replay work.",
-  },
-  {
-    role: "REVIEW + ARTIFACTS",
-    title: "Return proposals for human review",
-    text: "The dashboard stores owner-scoped JSON and Markdown artifacts with hashes. Model output is a proposal, not an executed business action. Exports require a separate approval; generated source is not run on the dashboard host.",
-  },
-];
+type Props = {
+  locale: Locale;
+  t: Dictionary["lab"]["sampler"];
+};
 
-const stack: Array<[string, string]> = [
-  ["Runtime", "Python · Flask · Socket.IO"],
-  ["Orchestration", "LangGraph state graph · executive routing"],
-  ["Model access", "Configured provider · verified pricing required"],
-  ["Operations", "SQLite durable jobs · single worker process"],
-  ["Controls", "Named auth · owner-scoped artifacts · approval gates"],
-];
-
-export default function CeoScenarioSampler() {
+export default function CeoScenarioSampler({ locale, t }: Props) {
+  const { turns, stack } = t;
   const [activeStep, setActiveStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const isPlaying = playing && activeStep < turns.length - 1;
+  const lastStep = turns.length - 1;
+  const isPlaying = playing && activeStep < lastStep;
   const turn = turns[activeStep];
 
   useEffect(() => {
@@ -58,10 +31,10 @@ export default function CeoScenarioSampler() {
   useEffect(() => {
     if (!isPlaying) return;
     const timer = window.setInterval(() => {
-      setActiveStep((current) => Math.min(current + 1, turns.length - 1));
+      setActiveStep((current) => Math.min(current + 1, lastStep));
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [isPlaying]);
+  }, [isPlaying, lastStep]);
 
   function reset() {
     setPlaying(false);
@@ -73,26 +46,24 @@ export default function CeoScenarioSampler() {
       <section className="py-12 px-6 border-b border-[var(--border)] bg-[var(--card)]">
         <div className="max-w-6xl mx-auto">
           <Link
-            href="/case-studies/openclaw-agent"
+            href={localePath(locale, "/case-studies/openclaw-agent")}
             className="inline-flex items-center gap-2 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors mb-7"
           >
-            <ArrowLeft size={15} /> OpenClaw project note
+            <ArrowLeft size={15} /> {t.back}
           </Link>
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#f3f4f6]">
-              State-of-the-art orchestration R&D
+              {t.eyebrow}
             </span>
             <span className="text-xs border border-amber-400/40 text-amber-200 px-2.5 py-1 rounded-full">
-              Currently under research and development
+              {t.status}
             </span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold max-w-3xl">
-            CEO Executive Orchestrator
+            {t.title}
           </h1>
           <p className="mt-4 text-[var(--muted)] leading-relaxed max-w-2xl">
-            Explore the stack and orchestration flow behind a Python, Flask, and
-            LangGraph executive-agent prototype. The walkthrough is an architecture
-            explainer, not a live run or production deployment.
+            {t.intro}
           </p>
         </div>
       </section>
@@ -103,9 +74,9 @@ export default function CeoScenarioSampler() {
             <div className="flex items-center justify-between gap-4 mb-4">
               <div>
                 <p className="text-xs uppercase tracking-widest text-[var(--muted)]">
-                  Orchestration walkthrough
+                  {t.walkthrough}
                 </p>
-                <h2 className="text-xl font-semibold mt-1">From structured input to reviewed artifacts</h2>
+                <h2 className="text-xl font-semibold mt-1">{t.walkthroughTitle}</h2>
               </div>
               <span className="font-mono text-sm text-[var(--muted)]" aria-live="polite">
                 {String(activeStep + 1).padStart(2, "0")} / {String(turns.length).padStart(2, "0")}
@@ -125,7 +96,7 @@ export default function CeoScenarioSampler() {
             <div
               className="h-1 bg-[var(--border)] mt-6 mb-5"
               role="progressbar"
-              aria-label="Scenario progress"
+              aria-label={t.progressLabel}
               aria-valuemin={1}
               aria-valuemax={turns.length}
               aria-valuenow={activeStep + 1}
@@ -142,18 +113,18 @@ export default function CeoScenarioSampler() {
                 onClick={() => setActiveStep((current) => Math.max(0, current - 1))}
                 disabled={activeStep === 0}
                 className="inline-flex items-center gap-2 border border-[var(--border)] px-3 py-2 text-sm disabled:opacity-40 hover:bg-[var(--card)]"
-                aria-label="Previous scenario step"
+                aria-label={t.previousLabel}
               >
-                <ArrowLeft size={15} /> Previous
+                <ArrowLeft size={15} /> {t.previous}
               </button>
               {isPlaying ? (
                 <button
                   type="button"
                   onClick={() => setPlaying(false)}
                   className="inline-flex items-center gap-2 bg-[#f3f4f6] text-[#061018] px-3 py-2 text-sm font-semibold"
-                  aria-label="Pause scenario playback"
+                  aria-label={t.pauseLabel}
                 >
-                  <Pause size={15} /> Pause
+                  <Pause size={15} /> {t.pause}
                 </button>
               ) : (
                 <button
@@ -161,10 +132,10 @@ export default function CeoScenarioSampler() {
                   onClick={() => setPlaying(true)}
                   disabled={reducedMotion || activeStep === turns.length - 1}
                   className="inline-flex items-center gap-2 bg-[#f3f4f6] text-[#061018] px-3 py-2 text-sm font-semibold disabled:opacity-40"
-                  aria-label="Play scenario playback"
-                  title={reducedMotion ? "Automatic playback is off for reduced motion" : undefined}
+                  aria-label={t.playLabel}
+                  title={reducedMotion ? t.playDisabledTitle : undefined}
                 >
-                  <Play size={15} /> Play
+                  <Play size={15} /> {t.play}
                 </button>
               )}
               <button
@@ -172,32 +143,32 @@ export default function CeoScenarioSampler() {
                 onClick={() => setActiveStep((current) => Math.min(turns.length - 1, current + 1))}
                 disabled={activeStep === turns.length - 1}
                 className="inline-flex items-center gap-2 border border-[var(--border)] px-3 py-2 text-sm disabled:opacity-40 hover:bg-[var(--card)]"
-                aria-label="Next scenario step"
+                aria-label={t.nextLabel}
               >
-                Next <ArrowRight size={15} />
+                {t.next} <ArrowRight size={15} />
               </button>
               <button
                 type="button"
                 onClick={reset}
                 className="inline-flex items-center gap-2 border border-[var(--border)] px-3 py-2 text-sm hover:bg-[var(--card)]"
-                aria-label="Reset scenario playback"
+                aria-label={t.resetLabel}
               >
-                <RotateCcw size={15} /> Reset
+                <RotateCcw size={15} /> {t.reset}
               </button>
             </div>
             {reducedMotion && (
               <p className="mt-3 text-xs text-[var(--muted)]">
-                Automatic playback is disabled by your reduced-motion setting. Use the step controls.
+                {t.reducedMotion}
               </p>
             )}
           </div>
 
           <aside className="border-t lg:border-t-0 lg:border-l border-[var(--border)] pt-6 lg:pt-0 lg:pl-8">
             <p className="text-xs uppercase tracking-widest text-[var(--muted)] mb-5">
-              Stack and controls
+              {t.stackHeading}
             </p>
             <dl className="divide-y divide-[var(--border)]">
-              {stack.map(([label, value]) => (
+              {stack.map(({ label, value }) => (
                 <div className="py-3" key={label}>
                   <dt className="text-xs text-[var(--muted)]">{label}</dt>
                   <dd className="mt-1 text-sm">{value}</dd>
@@ -205,15 +176,13 @@ export default function CeoScenarioSampler() {
               ))}
             </dl>
             <p className="mt-5 text-xs text-[var(--muted)] leading-relaxed">
-              Prototype capabilities and deployment status can change. Metered calls
-              require configured, verified model pricing. Cost values are estimates,
-              not provider invoices.
+              {t.stackNote}
             </p>
             <Link
-              href="/case-studies/openclaw-agent"
+              href={localePath(locale, "/case-studies/openclaw-agent")}
               className="inline-flex items-center gap-2 mt-7 text-sm text-[#f3f4f6] hover:opacity-80"
             >
-              About the separate OpenClaw exploration <ArrowRight size={14} />
+              {t.openclawLink} <ArrowRight size={14} />
             </Link>
           </aside>
         </div>
