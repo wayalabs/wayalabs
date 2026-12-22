@@ -201,11 +201,11 @@ const es: typeof en = {
   meta: {
     title: "Casos de estudio",
     descriptionLead:
-      "Prueba con clientes: el sistema de leads de Urban Stone Collective y la plataforma de Queen City Soundboard. Las notas de Echo y de los operadores Grok son investigación del estudio que informa nuestras integraciones de agentes para clientes.",
+      "Prueba con clientes: el sistema de clientes potenciales nuevos de Urban Stone Collective y la plataforma de Queen City Soundboard. Las notas de Echo y de los operadores Grok son investigación del estudio que informa nuestras integraciones de agentes para clientes.",
   },
   list: {
     eyebrow: "Prueba con clientes · investigación del estudio",
-    headingStart: "Sistemas de leads y plataformas",
+    headingStart: "Sistemas de clientes potenciales nuevos y plataformas",
     headingAccent: "que ya operamos",
     intro:
       "ICP principal: oficios y servicios locales (Urban Stone). Secundario: listados locales (Queen City Soundboard). Las notas de Echo y Grok a continuación son investigación del estudio: el mismo tipo de agente se puede integrar cuando el descubrimiento lo defina.",
@@ -227,7 +227,7 @@ const es: typeof en = {
     nextIteration: "Hoja de ruta de la siguiente iteración",
     ctaHeading: "¿Quieres construir algo similar?",
     ctaBody:
-      "Reserva una llamada de descubrimiento para definir el alcance de este patrón en tu negocio, o revisa las ofertas de sistema de leads y plataforma a la medida.",
+      "Reserva una llamada de descubrimiento para definir el alcance de este patrón en tu negocio, o revisa las ofertas de sistema de clientes potenciales nuevos y plataforma a la medida.",
     openSample: "Abrir la muestra guiada del CEO",
   },
   featured: {
@@ -239,11 +239,11 @@ const es: typeof en = {
     projects: {
       "urban-stone": {
         title: "Urban Stone Collective",
-        subtitle: "Fabricación de cubiertas — sitio web y sistema de leads",
-        category: "Sistema de leads · cliente activo",
+        subtitle: "Fabricación de cubiertas — sitio web y sistema de clientes potenciales nuevos",
+        category: "Sistema de clientes potenciales nuevos · cliente activo",
         description:
-          "Sitio web y sistema de leads para un fabricante de cubiertas de granito, cuarzo y cuarcita que atiende el área metropolitana de Cincinnati y el norte de Kentucky. Las solicitudes de cotización y el chat de Onyx envían correo a sales@. Onyx usa Ollama. Un buscador de leads de permisos opera sin supervisión, y los nuevos leads se archivan en un CRM privado.",
-        tags: ["Captación de leads", "Buscador de permisos", "CRM"],
+          "Sitio web y sistema de clientes potenciales nuevos para un fabricante de cubiertas de granito, cuarzo y cuarcita que atiende el área metropolitana de Cincinnati y el norte de Kentucky. Las solicitudes de cotización y el chat de Onyx envían correo a sales@. Onyx usa Ollama. Un buscador de clientes potenciales nuevos de permisos opera sin supervisión, y los clientes potenciales nuevos se archivan en un CRM privado.",
+        tags: ["Captación de clientes potenciales nuevos", "Buscador de permisos", "CRM"],
         stack: ["Next.js", "Ollama", "Supabase"],
       },
       "queen-city-soundboard": {
@@ -277,16 +277,16 @@ const es: typeof en = {
   },
   studies: {
     "urban-stone": {
-      title: "Urban Stone Collective — Sitio web y sistema de leads para cubiertas",
+      title: "Urban Stone Collective — Sitio web y sistema de clientes potenciales nuevos para cubiertas",
       client: "Urban Stone Collective (Amazon Granite LLC)",
-      category: "Sistema de leads",
-      tags: ["Negocio local", "Captación de leads", "Automatización"],
+      category: "Sistema de clientes potenciales nuevos",
+      tags: ["Negocio local", "Captación de clientes potenciales nuevos", "Automatización"],
       summary:
-        "Sitio web y sistema de leads para Urban Stone Collective, una empresa de fabricación e instalación de cubiertas de granito, cuarzo y cuarcita que atiende el área metropolitana de Cincinnati y el norte de Kentucky.",
+        "Sitio web y sistema de clientes potenciales nuevos para Urban Stone Collective, una empresa de fabricación e instalación de cubiertas de granito, cuarzo y cuarcita que atiende el área metropolitana de Cincinnati y el norte de Kentucky.",
       problem:
-        "Urban Stone Collective fabrica e instala cubiertas a la medida para propietarios, remodeladores y constructores, con un plazo de 3 a 5 días desde el depósito hasta la instalación. Necesitaba una presencia web rápida y creíble que convirtiera el tráfico de búsqueda local en solicitudes de cotización y enviara cada lead a la bandeja de ventas sin copiado manual.",
+        "Urban Stone Collective fabrica e instala cubiertas a la medida para propietarios, remodeladores y constructores, con un plazo de 3 a 5 días desde el depósito hasta la instalación. Necesitaba una presencia web rápida y creíble que convirtiera el tráfico de búsqueda local en solicitudes de cotización y enviara cada cliente potencial nuevo a la bandeja de ventas sin copiado manual.",
       approach:
-        "Construimos un sitio en Next.js sobre Vercel. Las solicitudes de cotización, el chat Onyx del sitio y los presupuestos de contratistas envían correo a sales@ mediante Resend. Una vez que ese correo se envía con éxito, el contacto y la solicitud se guardan en un CRM privado en Supabase y se asocian a un contacto existente por correo, teléfono o empresa. Onyx responde a través de Ollama, usando el manual de Urban Stone. Los socios del oficio usan un portal de contratistas con inicio de sesión por enlace mágico. Un buscador de leads solo de permisos envía por correo a sales@ los permisos coincidentes de Hamilton County, Cincinnati y Butler County, y luego los archiva en ese mismo CRM. No contacta al contratista.",
+        "Construimos un sitio en Next.js sobre Vercel. Las solicitudes de cotización, el chat Onyx del sitio y los presupuestos de contratistas envían correo a sales@ mediante Resend. Una vez que ese correo se envía con éxito, el contacto y la solicitud se guardan en un CRM privado en Supabase y se asocian a un contacto existente por correo, teléfono o empresa. Onyx responde a través de Ollama, usando el manual de Urban Stone. Los socios del oficio usan un portal de contratistas con inicio de sesión por enlace mágico. Un buscador de clientes potenciales nuevos solo de permisos envía por correo a sales@ los permisos coincidentes de Hamilton County, Cincinnati y Butler County, y luego los archiva en ese mismo CRM. No contacta al contratista.",
       architecture: [
         "Next.js Pages router en Vercel, React 19",
         "Chat Onyx → Ollama, con el manual de Urban Stone como prompt",
@@ -294,13 +294,13 @@ const es: typeof en = {
         "Portal de contratistas con control de acceso de Supabase y correo de Resend",
         "Página en español (/es) y página de cobertura",
         "Marcado Schema.org HomeAndConstructionBusiness, Service y FAQPage",
-        "Buscador de leads solo para permisos de Hamilton County, Cincinnati y Butler County",
+        "Buscador de clientes potenciales nuevos solo para permisos de Hamilton County, Cincinnati y Butler County",
       ],
       timeline: "En vivo en urbanstone.co; iteración continua",
       impactHeading: "Lo que está en vivo",
       impact: [
-        "Los leads de permisos de Hamilton County, Cincinnati y Butler County se envían por correo a sales@ y se guardan en el CRM",
-        "Los leads de cotizaciones del sitio, del chat y de presupuestos de contratistas llegan a sales@ por correo y al mismo CRM",
+        "Los clientes potenciales nuevos de permisos de Hamilton County, Cincinnati y Butler County se envían por correo a sales@ y se guardan en el CRM",
+        "Los clientes potenciales nuevos de cotizaciones del sitio, del chat y de presupuestos de contratistas llegan a sales@ por correo y al mismo CRM",
         "Onyx, el chat del sitio, responde a través de Ollama y puede pasar un proyecto a la bandeja de ventas",
         "Los socios del oficio tienen un portal de contratistas dedicado",
         "Los clientes de habla inglesa y española son atendidos desde un solo sitio",
@@ -391,7 +391,7 @@ const es: typeof en = {
         "Las credenciales se quedan con el proyecto que es dueño de ellas",
       ],
       nextIteration:
-        "Dar a cada producto en vivo un programador nativo para sus propios flujos de redes sociales y de leads, y mantener al operador Grok en redacción y revisión.",
+        "Dar a cada producto en vivo un programador nativo para sus propios flujos de redes sociales y de clientes potenciales nuevos, y mantener al operador Grok en redacción y revisión.",
     },
   },
 };

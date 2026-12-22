@@ -111,13 +111,13 @@ const es: typeof en = {
   meta: {
     title: "Nuestro proceso",
     description:
-      "Cómo Wayalabs lleva el descubrimiento, luego la construcción de un sistema de leads o una plataforma, y después el traspaso al operador. Los precios se definen a la medida de cada negocio. Envía una consulta o reserva una llamada de descubrimiento para solicitar una cotización por escrito.",
+      "Cómo Wayalabs lleva el descubrimiento, luego la construcción de un sistema de clientes potenciales nuevos o una plataforma, y después el traspaso al operador. Los precios se definen a la medida de cada negocio. Envía una consulta o reserva una llamada de descubrimiento para solicitar una cotización por escrito.",
   },
   hero: {
     eyebrow: "Cómo trabajamos",
     titleLead: "Descubrimiento, construcción,",
     titleAccent: "traspaso",
-    body: "El mismo proceso del marco de la página de inicio: semana de descubrimiento, base de sistema de leads o plataforma, despliegue en producción y, por último, traspaso al operador e invitación al cuidado posterior.",
+    body: "El mismo proceso del marco de la página de inicio: semana de descubrimiento, base de sistema de clientes potenciales nuevos o plataforma, despliegue en producción y, por último, traspaso al operador e invitación al cuidado posterior.",
   },
   deliverableLabel: "Entregable:",
   phases: [
@@ -130,7 +130,7 @@ const es: typeof en = {
         "Definir el resultado esperado, para quién es y cómo se ve el trabajo terminado",
         "Mapear los sistemas incluidos y los que quedan fuera",
         "Escribir el límite de datos: qué se almacena, quién puede leerlo y qué conserva el operador",
-        "Elegir sistema de leads o plataforma (o un no-go claro)",
+        "Elegir sistema de clientes potenciales nuevos o plataforma (o un no-go claro)",
         "Definir el precio según la complejidad y compartir una cotización por escrito para la solución acordada",
         "Confirmar la fecha de inicio si la respuesta es go",
       ],
@@ -142,7 +142,7 @@ const es: typeof en = {
       description:
         "Una porción funcional con tu captación o contenido real, no diapositivas. La misma base; se personalizan el conocimiento, los campos del CRM y la tarea principal.",
       activities: [
-        "Montar la base (sistema de leads o plataforma) con datos reales del operador",
+        "Montar la base (sistema de clientes potenciales nuevos o plataforma) con datos reales del operador",
         "Conectar la captación o los formularios al correo y, si corresponde, al almacén de datos",
         "Retroalimentación del operador sobre el traspaso y los casos límite",
         "Solo conocimiento aprobado cuando hay chat; ruta de escalamiento verificada",
@@ -156,7 +156,7 @@ const es: typeof en = {
       title: "Desplegar",
       duration: "Semanas 4–5",
       description:
-        "El sistema de leads o la plataforma sale a producción. El operador puede manejarlo sin Wayalabs.",
+        "El sistema de clientes potenciales nuevos o la plataforma sale a producción. El operador puede manejarlo sin Wayalabs.",
       activities: [
         "Publicar el sitio, los formularios, el chat o la tarea definidos en el alcance",
         "Verificar de punta a punta el envío de correos y las reglas de coincidencia del CRM",
@@ -165,7 +165,7 @@ const es: typeof en = {
         "Recorrido con el operador de la ruta de traspaso",
         "Lista de verificación de lanzamiento contra el informe de descubrimiento",
       ],
-      deliverable: "Un sistema de leads o una plataforma en producción, con un borrador del traspaso al operador.",
+      deliverable: "Un sistema de clientes potenciales nuevos o una plataforma en producción, con un borrador del traspaso al operador.",
     },
     {
       title: "Traspaso y cuidado",
@@ -191,7 +191,7 @@ const es: typeof en = {
       {
         title: "Una sola escalera",
         description:
-          "Descubrimiento y después sistema de leads, plataforma o un flujo agéntico definido en el descubrimiento. No hay paquete de piloto de agentes independiente en /offers.",
+          "Descubrimiento y después sistema de clientes potenciales nuevos, plataforma o un flujo agéntico definido en el descubrimiento. No hay paquete de piloto de agentes independiente en /offers.",
       },
       {
         title: "La misma base, bordes a la medida",
@@ -212,7 +212,7 @@ const es: typeof en = {
   },
   cta: {
     title: "Empieza con una llamada de descubrimiento",
-    body: "30 minutos. Sin presentaciones comerciales. Una conversación estructurada sobre el resultado esperado, los sistemas incluidos y si el siguiente paso es un sistema de leads o una plataforma.",
+    body: "30 minutos. Sin presentaciones comerciales. Una conversación estructurada sobre el resultado esperado, los sistemas incluidos y si el siguiente paso es un sistema de clientes potenciales nuevos o una plataforma.",
     book: "Reservar una llamada de descubrimiento",
   },
 };

@@ -90,13 +90,13 @@ const es: typeof en = {
   meta: {
     title: "Sobre Wayalabs",
     description:
-      "Wayalabs construye sistemas de leads para oficios y servicios locales, y plataformas para listados locales. Los flujos agénticos y las integraciones de agentes se definen en el descubrimiento. Los precios se definen a la medida de cada negocio. Envía una consulta o reserva una llamada de descubrimiento para solicitar una cotización por escrito.",
+      "Wayalabs construye sistemas de clientes potenciales nuevos para oficios y servicios locales, y plataformas para listados locales. Los flujos agénticos y las integraciones de agentes se definen en el descubrimiento. Los precios se definen a la medida de cada negocio. Envía una consulta o reserva una llamada de descubrimiento para solicitar una cotización por escrito.",
   },
   hero: {
     eyebrow: "Nosotros",
-    titleLead: "Sistemas de leads y plataformas para",
-    titleAccent: "operadores que necesitan leads.",
-    body: "Wayalabs construye sistemas de leads para oficios y servicios locales, y plataformas para listados locales. Los chatbots se entregan dentro de esas soluciones. Los flujos agénticos y las integraciones de agentes (OpenClaw, Grok y similares) se definen en el descubrimiento. Las marcas de clientes que se muestran aquí son proyectos de clientes, no productos nuestros.",
+    titleLead: "Sistemas de clientes potenciales nuevos y plataformas para",
+    titleAccent: "operadores que necesitan clientes potenciales nuevos.",
+    body: "Wayalabs construye sistemas de clientes potenciales nuevos para oficios y servicios locales, y plataformas para listados locales. Los chatbots se entregan dentro de esas soluciones. Los flujos agénticos y las integraciones de agentes (OpenClaw, Grok y similares) se definen en el descubrimiento. Las marcas de clientes que se muestran aquí son proyectos de clientes, no productos nuestros.",
     facts: [
       {
         label: "Qué somos",
@@ -150,7 +150,7 @@ const es: typeof en = {
     title: "Proyectos y exploraciones",
     allCases: "Ver todos los casos de estudio →",
     items: [
-      { name: "Urban Stone Collective", type: "Sistema de leads · cliente activo" },
+      { name: "Urban Stone Collective", type: "Sistema de clientes potenciales nuevos · cliente activo" },
       { name: "Queen City Soundboard", type: "Plataforma · cliente activo" },
       { name: "Entornos de operadores Grok", type: "Investigación del estudio · flujo de trabajo interno" },
       { name: "OpenClaw, entorno privado de Echo", type: "Investigación del estudio · entorno privado" },
@@ -161,7 +161,7 @@ const es: typeof en = {
     title: "Tecnología en el trabajo actual",
     items: [
       "Sitio de Wayalabs: Next.js 16 · React 19 · TypeScript · Tailwind CSS 4",
-      "Urban Stone: Next.js 15 Pages · Onyx sobre Ollama · Resend hacia sales@ · buscador de leads de permisos · CRM privado en Supabase",
+      "Urban Stone: Next.js 15 Pages · Onyx sobre Ollama · Resend hacia sales@ · buscador de clientes potenciales nuevos de permisos · CRM privado en Supabase",
       "Queen City Soundboard: Next.js 16 App Router · Supabase · Vercel",
       "Sesiones de operador: Grok, un checkout por proyecto, Python venv donde el entorno lo necesita",
       "I+D del CEO Orchestrator: Python · Flask · Socket.IO · LangGraph",
@@ -171,7 +171,7 @@ const es: typeof en = {
   },
   cta: {
     title: "Trabaja con nosotros",
-    body: "Tomamos una cantidad limitada de proyectos a la vez. Empieza con el descubrimiento hacia un sistema de leads, una plataforma o un flujo agéntico definido en el descubrimiento.",
+    body: "Tomamos una cantidad limitada de proyectos a la vez. Empieza con el descubrimiento hacia un sistema de clientes potenciales nuevos, una plataforma o un flujo agéntico definido en el descubrimiento.",
     book: "Reservar descubrimiento",
   },
 };

@@ -70,7 +70,7 @@ const es: typeof en = {
   site: {
     titleDefault: "Wayalabs — Estudio de soluciones de IA",
     description:
-      "Wayalabs construye sistemas de captación de leads para negocios locales de servicios y plataformas para listados locales. Los chatbots se entregan dentro de esas soluciones. Los flujos agénticos y las integraciones de agentes se definen en el descubrimiento. Los precios se definen a la medida de cada negocio. Envía una consulta o reserva una llamada de descubrimiento para solicitar una cotización por escrito.",
+      "Wayalabs construye sistemas de captación de clientes potenciales nuevos para negocios locales de servicios y plataformas para listados locales. Los chatbots se entregan dentro de esas soluciones. Los flujos agénticos y las integraciones de agentes se definen en el descubrimiento. Los precios se definen a la medida de cada negocio. Envía una consulta o reserva una llamada de descubrimiento para solicitar una cotización por escrito.",
     ogImageAlt: "Marca de cinta de Wayalabs y Wayalabs.com",
   },
   nav: {
@@ -90,7 +90,7 @@ const es: typeof en = {
   },
   footer: {
     tagline:
-      "Sistemas de leads para negocios locales de servicios. Plataformas para listados locales. Primero el descubrimiento. Flujos agénticos definidos cuando el alcance los incluye.",
+      "Sistemas de clientes potenciales nuevos para negocios locales de servicios. Plataformas para listados locales. Primero el descubrimiento. Flujos agénticos definidos cuando el alcance los incluye.",
     services: "Servicios",
     company: "Empresa",
     contact: "Contacto",

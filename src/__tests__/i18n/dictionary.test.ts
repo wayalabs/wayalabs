@@ -46,6 +46,11 @@ describe("dictionaries", () => {
     expect(unchanged.length / en.length).toBeLessThan(0.1);
   });
 
+  it("uses \"clientes potenciales nuevos\" instead of the English loanword \"leads\" in Spanish", () => {
+    const es = strings(dictionaries.es as Tree);
+    expect(es.filter((value) => /\bleads?\b(?!-)/i.test(value))).toEqual([]);
+  });
+
   it("keeps brand names untranslated in Spanish", () => {
     const es = strings(dictionaries.es as Tree).join("\n");
     for (const brand of ["Wayalabs", "Urban Stone Collective", "Queen City Soundboard", "Onyx", "OpenClaw", "Grok"]) {

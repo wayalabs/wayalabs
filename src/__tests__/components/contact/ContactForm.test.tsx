@@ -11,7 +11,7 @@ function fill(t: (typeof dictionaries)["es"]["contact"]["form"]) {
   fireEvent.change(screen.getByLabelText(new RegExp(t.name)), { target: { value: "Ada Lovelace" } });
   fireEvent.change(screen.getByLabelText(new RegExp(t.email)), { target: { value: "ada@example.com" } });
   fireEvent.change(screen.getByLabelText(new RegExp(t.message)), {
-    target: { value: "Necesitamos un sistema de leads para nuestro taller." },
+    target: { value: "Necesitamos un sistema de clientes potenciales nuevos para nuestro taller." },
   });
 }
 
