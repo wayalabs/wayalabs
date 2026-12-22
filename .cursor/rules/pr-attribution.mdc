@@ -1,0 +1,12 @@
+---
+description: Always refer to the repository owner as 0xwaya in PRs, PR comments, review replies, and commit messages.
+alwaysApply: true
+---
+
+# Owner attribution
+
+The owner of this repository is `0xwaya`.
+
+- Always refer to the repository owner as `0xwaya`, and never by a personal first name or any other real name.
+- This applies to pull request titles, pull request descriptions, PR comments, review replies, and git commit messages.
+- When a request came from the owner, write "requested by 0xwaya" (or similar) instead of using a personal name.
