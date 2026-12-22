@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { Button } from "@/components/ui/Button";
-import { ButtonLink } from "@/components/ui/Button";
+import { useParams } from "next/navigation";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { defaultLocale, isLocale, localePath } from "@/i18n/config";
+import { common } from "@/i18n/messages/common";
 
 export default function ErrorPage({
   error,
@@ -11,6 +13,10 @@ export default function ErrorPage({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const { lang } = useParams<{ lang: string }>();
+  const locale = isLocale(lang) ? lang : defaultLocale;
+  const t = common[locale].error;
+
   useEffect(() => {
     console.error("[app-error]", error.digest ?? error.message);
   }, [error]);
@@ -20,16 +26,14 @@ export default function ErrorPage({
       <div className="w-14 h-14 rounded-full bg-[#ff7e7e18] flex items-center justify-center mx-auto mb-6">
         <span aria-hidden="true" className="text-2xl">⚠</span>
       </div>
-      <h1 className="text-3xl font-bold mb-3">Something went wrong</h1>
-      <p className="text-[var(--muted)] mb-8 max-w-md leading-relaxed">
-        An unexpected error occurred. We&apos;ve logged it — try refreshing or head back home.
-      </p>
+      <h1 className="text-3xl font-bold mb-3">{t.title}</h1>
+      <p className="text-[var(--muted)] mb-8 max-w-md leading-relaxed">{t.body}</p>
       <div className="flex items-center gap-4">
         <Button type="button" onClick={reset} variant="secondary" size="md">
-          Try again
+          {t.retry}
         </Button>
-        <ButtonLink href="/" variant="primary" size="md">
-          Back to Home
+        <ButtonLink href={localePath(locale, "/")} variant="primary" size="md">
+          {t.home}
         </ButtonLink>
       </div>
     </div>
