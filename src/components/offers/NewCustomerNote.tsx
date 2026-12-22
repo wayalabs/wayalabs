@@ -1,13 +1,16 @@
 import Link from "next/link";
-import { DISCOVERY_CREDIT_DAYS, discoveryOffer, formatUsd } from "@/lib/data/offers";
+import { localePath, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
 
-export function NewCustomerNote({ centered = false }: { centered?: boolean }) {
+/** Inquiry-based pricing note: no published prices, points to the inquiry form. */
+export function NewCustomerNote({ locale, centered = false }: { locale: Locale; centered?: boolean }) {
+  const { pricing } = getDictionary(locale).common;
   return (
     <p className={`mt-8 text-sm text-[var(--muted)] ${centered ? "text-center" : ""}`}>
-      <Link href="/offers" className="text-[var(--foreground)] underline underline-offset-4">
-        Discovery is {formatUsd(discoveryOffer.priceUsd)}
+      <Link href={localePath(locale, "/contact")} className="text-[var(--foreground)] underline underline-offset-4">
+        {pricing.noteLink}
       </Link>
-      . That fee is credited in full if a platform or lead-system build for that business starts within {DISCOVERY_CREDIT_DAYS} days of payment.
+      {pricing.noteRest}
     </p>
   );
 }

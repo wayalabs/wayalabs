@@ -3,6 +3,8 @@ import path from "node:path";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { insightPosts } from "@/lib/data/insights";
+import { localizeInsight } from "@/i18n/localize-insight";
+import { insights as insightMessages } from "@/i18n/messages/insights";
 import { InsightMarkdown } from "@/components/insights/InsightMarkdown";
 
 vi.mock("next/link", () => ({
@@ -40,8 +42,8 @@ describe("AI policy Dec 2026 insight", () => {
   });
 
   it("renders headings, tables, and the source list on the slug page", async () => {
-    const { default: InsightDetailPage } = await import("@/app/insights/[slug]/page");
-    const ui = await InsightDetailPage({ params: Promise.resolve({ slug: SLUG }) });
+    const { default: InsightDetailPage } = await import("@/app/[lang]/insights/[slug]/page");
+    const ui = await InsightDetailPage({ params: Promise.resolve({ lang: "en", slug: SLUG }) });
     const { container } = render(ui);
 
     expect(screen.getByRole("heading", { level: 1, name: post!.title })).toBeDefined();
@@ -53,8 +55,8 @@ describe("AI policy Dec 2026 insight", () => {
 
   it("shows the byline and keeps internal process notes and first person out of the article", async () => {
     expect(post?.author).toBe("Edward Mercado, Founder of Wayalabs");
-    const { default: InsightDetailPage } = await import("@/app/insights/[slug]/page");
-    const ui = await InsightDetailPage({ params: Promise.resolve({ slug: SLUG }) });
+    const { default: InsightDetailPage } = await import("@/app/[lang]/insights/[slug]/page");
+    const ui = await InsightDetailPage({ params: Promise.resolve({ lang: "en", slug: SLUG }) });
     const { container } = render(ui);
     expect(container.textContent).toContain("By Edward Mercado, Founder of Wayalabs");
     const text = container.textContent ?? "";
@@ -80,8 +82,8 @@ describe("AI policy Dec 2026 insight", () => {
   });
 
   it("emits Article JSON-LD with the canonical URL", async () => {
-    const { default: InsightDetailPage } = await import("@/app/insights/[slug]/page");
-    const ui = await InsightDetailPage({ params: Promise.resolve({ slug: SLUG }) });
+    const { default: InsightDetailPage } = await import("@/app/[lang]/insights/[slug]/page");
+    const ui = await InsightDetailPage({ params: Promise.resolve({ lang: "en", slug: SLUG }) });
     const { container } = render(ui);
     const script = container.querySelector('script[type="application/ld+json"]');
     expect(script).not.toBeNull();
@@ -98,8 +100,8 @@ describe("AI policy Dec 2026 insight", () => {
   });
 
   it("sets canonical, Open Graph, and Twitter metadata", async () => {
-    const { generateMetadata } = await import("@/app/insights/[slug]/page");
-    const meta = await generateMetadata({ params: Promise.resolve({ slug: SLUG }) });
+    const { generateMetadata } = await import("@/app/[lang]/insights/[slug]/page");
+    const meta = await generateMetadata({ params: Promise.resolve({ lang: "en", slug: SLUG }) });
     expect(meta.title).toBe(post!.title);
     expect(meta.description).toBe(post!.excerpt);
     expect(meta.alternates?.canonical).toBe(CANONICAL);
@@ -114,11 +116,11 @@ describe("AI policy Dec 2026 insight", () => {
   });
 
   it("leaves posts without publishedAt on the original metadata and without JSON-LD", async () => {
-    const { default: InsightDetailPage, generateMetadata } = await import("@/app/insights/[slug]/page");
+    const { default: InsightDetailPage, generateMetadata } = await import("@/app/[lang]/insights/[slug]/page");
     const legacy = insightPosts.find((item) => !item.publishedAt)!;
-    const meta = await generateMetadata({ params: Promise.resolve({ slug: legacy.slug }) });
+    const meta = await generateMetadata({ params: Promise.resolve({ lang: "en", slug: legacy.slug }) });
     expect(meta.alternates?.canonical).toBe(`/insights/${legacy.slug}`);
-    const ui = await InsightDetailPage({ params: Promise.resolve({ slug: legacy.slug }) });
+    const ui = await InsightDetailPage({ params: Promise.resolve({ lang: "en", slug: legacy.slug }) });
     const { container } = render(ui);
     expect(container.querySelector('script[type="application/ld+json"]')).toBeNull();
   });
@@ -131,3 +133,64 @@ describe("AI policy Dec 2026 insight", () => {
     expect(container.querySelector("pre code")?.textContent).toContain("A-->B");
   });
 });
+
+describe("Spanish insights", () => {
+  const PAGE = "@/app/[lang]/insights/[slug]/page";
+
+  it("renders Spanish headings for a post without a body", async () => {
+    const { default: InsightDetailPage, generateMetadata } = await import(PAGE);
+    const slug = "chatbot-deflection-metrics";
+    const ui = await InsightDetailPage({ params: Promise.resolve({ lang: "es", slug }) });
+    const { container } = render(ui);
+    expect(screen.getByRole("heading", { name: "Por qué importa" })).toBeDefined();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      insightMessages.es.posts[slug].title,
+    );
+    expect(container.querySelector('a[href="/es/insights"]')).not.toBeNull();
+    expect(container.textContent).not.toContain(insightMessages.es.detail.englishBodyNote);
+    const meta = await generateMetadata({ params: Promise.resolve({ lang: "es", slug }) });
+    expect(meta.alternates?.canonical).toBe(`/es/insights/${slug}`);
+    expect(meta.alternates?.languages).toMatchObject({ en: `/insights/${slug}`, es: `/es/insights/${slug}` });
+  });
+
+  it("shows the English-body note, no JSON-LD, and an English canonical for the Dec 2026 article", async () => {
+    const { default: InsightDetailPage, generateMetadata } = await import(PAGE);
+    const ui = await InsightDetailPage({ params: Promise.resolve({ lang: "es", slug: SLUG }) });
+    const { container } = render(ui);
+    expect(container.textContent).toContain(insightMessages.es.detail.englishBodyNote);
+    expect(container.querySelector('script[type="application/ld+json"]')).toBeNull();
+    expect(screen.getByRole("heading", { name: /1\. Executive Summary/ })).toBeDefined();
+    const meta = await generateMetadata({ params: Promise.resolve({ lang: "es", slug: SLUG }) });
+    expect(meta.alternates?.canonical).toBe(CANONICAL);
+    expect(meta.title).toBe(insightMessages.es.posts[SLUG].title);
+  });
+
+  it("rejects unknown locales", async () => {
+    const { default: InsightDetailPage } = await import(PAGE);
+    await expect(
+      InsightDetailPage({ params: Promise.resolve({ lang: "fr", slug: SLUG }) }),
+    ).rejects.toThrow("NEXT_NOT_FOUND");
+  });
+
+  it("localizeInsight passes English through unchanged", () => {
+    for (const item of insightPosts) expect(localizeInsight(item, "en")).toBe(item);
+  });
+
+  it("has a Spanish translation for every post with matching section shapes", () => {
+    for (const item of insightPosts) {
+      const tr = insightMessages.es.posts[item.slug];
+      expect(tr, item.slug).toBeDefined();
+      const localized = localizeInsight(item, "es");
+      expect(localized.title).toBe(tr.title);
+      expect(localized.readTime).toMatch(/min de lectura$/);
+      if (item.body) {
+        expect(localized.sections).toBe(item.sections);
+      } else {
+        expect(tr.sections, item.slug).toBeDefined();
+        expect(tr.sections!.checklist).toHaveLength(item.sections.checklist.length);
+        expect(tr.sections!.metrics).toHaveLength(item.sections.metrics.length);
+      }
+    }
+  });
+});
+

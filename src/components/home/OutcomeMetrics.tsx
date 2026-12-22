@@ -1,54 +1,36 @@
 import Link from "next/link";
+import { localePath, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
 
-const proofs = [
-  {
-    value: "Lead system",
-    label: "Urban Stone Collective",
-    sub: "Quotes, chat, CRM, permit job",
-    href: "/case-studies/urban-stone",
-  },
-  {
-    value: "Platform",
-    label: "Queen City Soundboard",
-    sub: "Site, forms, store, handoff",
-    href: "/case-studies/queen-city-soundboard",
-  },
-  {
-    value: "Trade / local",
-    label: "Primary ICP",
-    sub: "Service businesses with a sales inbox",
-    href: "/offers",
-  },
-  {
-    value: "Listings",
-    label: "Secondary ICP",
-    sub: "Local calendars and operator review",
-    href: "/offers",
-  },
+const proofHrefs = [
+  "/case-studies/urban-stone",
+  "/case-studies/queen-city-soundboard",
+  "/offers",
+  "/offers",
 ];
 
-export default function OutcomeMetrics() {
+export default function OutcomeMetrics({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).home.audience;
   return (
     <section className="py-24 px-6 grid-bg">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-14">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-3">
-            Who we build for
+            {t.eyebrow}
           </p>
           <h2 className="text-4xl font-bold tracking-tight mb-4">
-            Same shapes. Your business on top.
+            {t.title}
           </h2>
           <p className="text-[var(--muted)] max-w-xl mx-auto leading-relaxed">
-            Flagship work is a lead system for local trade, or a platform for local
-            listings. Agentic workflows are scoped in discovery when they fit.
+            {t.body}
           </p>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {proofs.map(({ value, label, sub, href }) => (
+          {t.proofs.map(({ value, label, sub }, i) => (
             <Link
               key={label}
-              href={href}
+              href={localePath(locale, proofHrefs[i])}
               className="relative p-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden hover:border-[#d7dbe360] transition-colors"
             >
               <div

@@ -4,6 +4,20 @@ export const MAX_REQUESTS_PER_WINDOW = 5;
 // Internal request log. Exported with underscore prefix for test-time injection.
 export const _requestLog = new Map<string, number[]>();
 
+/** Stable error codes. The form maps these to localized copy; `error` stays English for API clients. */
+export type ContactErrorCode =
+  | "rate_limited"
+  | "too_large"
+  | "invalid_request"
+  | "invalid_name"
+  | "invalid_email"
+  | "company_too_long"
+  | "invalid_message"
+  | "invalid_intent"
+  | "not_configured"
+  | "delivery_failed"
+  | "server_error";
+
 export type ContactIntent =
   | "discovery"
   | "lead-system"

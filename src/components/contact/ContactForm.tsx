@@ -5,6 +5,8 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Input";
 import { CAL_BOOKING_URL } from "@/lib/booking";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionary";
 
 type Intent =
   | "discovery"
@@ -14,16 +16,11 @@ type Intent =
   | "agentic"
   | "unsure";
 
-const intents: { value: Intent; label: string; description: string }[] = [
-  { value: "discovery", label: "Discovery sprint", description: "One week, written go or no-go" },
-  { value: "lead-system", label: "Lead system", description: "Intake or chat, CRM, one job" },
-  { value: "platform", label: "Platform build", description: "Site, forms, email, data store" },
-  { value: "chatbot", label: "AI Chatbot", description: "On-site chat with human handoff" },
-  { value: "agentic", label: "Agentic workflow", description: "OpenClaw, Grok, or similar — scoped in discovery" },
-  { value: "unsure", label: "Not sure yet", description: "Help me figure it out" },
-];
+const intentOrder: Intent[] = ["discovery", "lead-system", "platform", "chatbot", "agentic", "unsure"];
 
-export default function ContactForm() {
+type Props = { locale: Locale; t: Dictionary["contact"]["form"] };
+
+export default function ContactForm({ locale, t }: Props) {
   const [intent, setIntent] = useState<Intent | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -44,6 +41,7 @@ export default function ContactForm() {
       message: String(formData.get("message") ?? ""),
       website: String(formData.get("website") ?? ""),
       intent: intent ?? "unsure",
+      locale,
     };
 
     try {
@@ -56,17 +54,16 @@ export default function ContactForm() {
       });
 
       if (!response.ok) {
-        const data = (await response.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(data?.error ?? "Unable to submit right now. Please try again.");
+        const data = (await response.json().catch(() => null)) as { code?: string } | null;
+        const known = data?.code !== undefined && data.code in t.errors;
+        throw new Error(known ? t.errors[data!.code as keyof typeof t.errors] : t.errors.generic);
       }
 
       setSubmitted(true);
       form.reset();
       setIntent(null);
     } catch (submitError) {
-      const message = submitError instanceof Error
-        ? submitError.message
-        : "Unable to submit right now. Please try again.";
+      const message = submitError instanceof Error ? submitError.message : t.errors.generic;
       setError(message);
     } finally {
       setLoading(false);
@@ -79,10 +76,8 @@ export default function ContactForm() {
         <div className="w-14 h-14 rounded-full bg-[#d7dbe318] flex items-center justify-center mx-auto mb-5">
           <CheckCircle size={28} className="text-[#d7dbe3]" />
         </div>
-        <h3 className="text-2xl font-bold mb-3">Message received</h3>
-        <p className="text-[var(--muted)] mb-6">
-          We&apos;ll reply within one business day. You can also book a time now.
-        </p>
+        <h3 className="text-2xl font-bold mb-3">{t.successTitle}</h3>
+        <p className="text-[var(--muted)] mb-6">{t.successBody}</p>
         <ButtonLink
           href={CAL_BOOKING_URL}
           target="_blank"
@@ -90,7 +85,7 @@ export default function ContactForm() {
           size="sm"
           variant="secondary"
         >
-          Book a discovery call
+          {t.successCta}
           <ArrowRight size={14} />
         </ButtonLink>
       </div>
@@ -105,17 +100,19 @@ export default function ContactForm() {
         autoComplete="off"
         tabIndex={-1}
         className="hidden"
-        aria-label="Leave this field empty"
+        aria-label={t.honeypotLabel}
         aria-hidden
       />
 
       {/* Intent selector */}
       <div>
         <label className="block text-sm font-medium mb-3">
-          What are you looking to build?
+          {t.intentLabel}
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          {intents.map(({ value, label, description }) => (
+          {intentOrder.map((value) => {
+            const { label, description } = t.intents[value];
+            return (
             <button
               key={value}
               type="button"
@@ -129,7 +126,8 @@ export default function ContactForm() {
               <div className="font-medium">{label}</div>
               <div className="text-xs opacity-70 mt-0.5">{description}</div>
             </button>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -137,7 +135,7 @@ export default function ContactForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="name" className="block text-sm font-medium mb-1.5">
-            Name <span className="text-[var(--muted)]">*</span>
+            {t.name} <span className="text-[var(--muted)]">*</span>
           </label>
           <Input
             id="name"
@@ -145,12 +143,12 @@ export default function ContactForm() {
             type="text"
             required
             autoComplete="name"
-            placeholder="Alex Johnson"
+            placeholder={t.namePlaceholder}
           />
         </div>
         <div>
           <label htmlFor="email" className="block text-sm font-medium mb-1.5">
-            Work email <span className="text-[var(--muted)]">*</span>
+            {t.email} <span className="text-[var(--muted)]">*</span>
           </label>
           <Input
             id="email"
@@ -158,7 +156,7 @@ export default function ContactForm() {
             type="email"
             required
             autoComplete="email"
-            placeholder="alex@company.com"
+            placeholder={t.emailPlaceholder}
           />
         </div>
       </div>
@@ -166,29 +164,30 @@ export default function ContactForm() {
       {/* Company */}
       <div>
         <label htmlFor="company" className="block text-sm font-medium mb-1.5">
-          Company / Project
+          {t.company}
         </label>
         <Input
           id="company"
           name="company"
           type="text"
           autoComplete="organization"
-          placeholder="Acme Inc."
+          placeholder={t.companyPlaceholder}
         />
       </div>
 
       {/* Message */}
       <div>
         <label htmlFor="message" className="block text-sm font-medium mb-1.5">
-          Tell us what you&apos;re working on <span className="text-[var(--muted)]">*</span>
+          {t.message} <span className="text-[var(--muted)]">*</span>
         </label>
         <Textarea
           id="message"
           name="message"
           required
           rows={4}
-          placeholder="Describe your use case, current pain points, or the outcome you're trying to achieve..."
+          placeholder={t.messagePlaceholder}
         />
+        <p className="text-xs text-[var(--muted)] mt-1.5">{t.pricingHint}</p>
       </div>
 
       <Button
@@ -197,7 +196,7 @@ export default function ContactForm() {
         size="lg"
         className="w-full"
       >
-        {loading ? "Sending..." : <>Send Message <ArrowRight size={16} /></>}
+        {loading ? t.sending : <>{t.submit} <ArrowRight size={16} /></>}
       </Button>
 
       {error && (
@@ -207,7 +206,7 @@ export default function ContactForm() {
       )}
 
       <p className="text-xs text-center text-[var(--muted)]">
-        We respond within one business day. No spam, no cold-call follow-ups.
+        {t.footnote}
       </p>
     </form>
   );

@@ -1,0 +1,148 @@
+const en = {
+  meta: {
+    title: "Contact — Book discovery",
+    description:
+      "Book a discovery call with Wayalabs. Pricing is custom to each business. Send an inquiry or book a discovery call to request a written quote.",
+  },
+  hero: {
+    eyebrow: "Discovery",
+    titleLead: "Start with a",
+    titleAccent: "discovery sprint",
+    body: "Tell us the outcome you need. We'll map systems in and out, the data boundary, and whether a lead system or platform build is next — including the earliest start if concurrent builds are full. Agentic workflows are scoped in discovery when they fit.",
+  },
+  trust: [
+    "Response within 1 business day",
+    "Discovery ends in a written go or no-go",
+    "Lead system and platform builds after discovery",
+  ],
+  email: { heading: "Prefer email?" },
+  booking: {
+    heading: "Book directly",
+    open: "Open calendar",
+    before: "Book discovery, then see",
+    link: "lead system and platform offers",
+    after: ".",
+  },
+  form: {
+    heading: "Send us a message",
+    honeypotLabel: "Leave this field empty",
+    intentLabel: "What are you looking to build?",
+    intents: {
+      discovery: { label: "Discovery sprint", description: "One week, written go or no-go" },
+      "lead-system": { label: "Lead system", description: "Intake or chat, CRM, one job" },
+      platform: { label: "Platform build", description: "Site, forms, email, data store" },
+      chatbot: { label: "AI Chatbot", description: "On-site chat with human handoff" },
+      agentic: {
+        label: "Agentic workflow",
+        description: "OpenClaw, Grok, or similar — scoped in discovery",
+      },
+      unsure: { label: "Not sure yet", description: "Help me figure it out" },
+    },
+    name: "Name",
+    namePlaceholder: "Alex Johnson",
+    email: "Work email",
+    emailPlaceholder: "alex@company.com",
+    company: "Company / Project",
+    companyPlaceholder: "Acme Inc.",
+    message: "Tell us what you're working on",
+    messagePlaceholder:
+      "Describe your use case, current pain points, or the outcome you're trying to achieve...",
+    pricingHint: "Want pricing? Tell us what you have in mind and we'll reply with a written quote.",
+    submit: "Send Message",
+    sending: "Sending...",
+    footnote: "We respond within one business day. No spam, no cold-call follow-ups.",
+    successTitle: "Message received",
+    successBody: "We'll reply within one business day. You can also book a time now.",
+    successCta: "Book a discovery call",
+    errors: {
+      generic: "Unable to submit right now. Please try again.",
+      rate_limited: "Too many requests. Please try again in a minute.",
+      too_large: "Your message is too large. Please shorten it and try again.",
+      invalid_request: "We couldn't read that request. Please try again.",
+      invalid_name: "Please enter a valid name.",
+      invalid_email: "Please enter a valid email address.",
+      company_too_long: "Company name is too long.",
+      invalid_message: "Please include a short project description (10-3000 chars).",
+      invalid_intent: "Invalid project intent.",
+      not_configured: "Inquiry delivery is not configured. Email admin@wayalabs.com.",
+      delivery_failed: "Unable to deliver the inquiry. Email admin@wayalabs.com.",
+      server_error: "Unable to submit right now. Please email admin@wayalabs.com.",
+    },
+  },
+};
+
+const es: typeof en = {
+  meta: {
+    title: "Contacto — Reserva el descubrimiento",
+    description:
+      "Reserva una llamada de descubrimiento con Wayalabs. Los precios se definen a la medida de cada negocio. Envía una consulta o reserva una llamada de descubrimiento para solicitar una cotización por escrito.",
+  },
+  hero: {
+    eyebrow: "Descubrimiento",
+    titleLead: "Empieza con un",
+    titleAccent: "sprint de descubrimiento",
+    body: "Cuéntanos el resultado que necesitas. Mapearemos los sistemas incluidos y excluidos, el límite de datos y si el siguiente paso es un sistema de leads o una plataforma, incluida la fecha de inicio más próxima si los proyectos simultáneos están completos. Los flujos agénticos se definen en el descubrimiento cuando encajan.",
+  },
+  trust: [
+    "Respuesta en 1 día hábil",
+    "El descubrimiento termina con una decisión escrita de go o no-go",
+    "Sistemas de leads y plataformas después del descubrimiento",
+  ],
+  email: { heading: "¿Prefieres el correo?" },
+  booking: {
+    heading: "Reserva directamente",
+    open: "Abrir calendario",
+    before: "Reserva el descubrimiento y luego revisa las",
+    link: "ofertas de sistema de leads y plataforma",
+    after: ".",
+  },
+  form: {
+    heading: "Envíanos un mensaje",
+    honeypotLabel: "Deja este campo vacío",
+    intentLabel: "¿Qué quieres construir?",
+    intents: {
+      discovery: { label: "Sprint de descubrimiento", description: "Una semana, go o no-go por escrito" },
+      "lead-system": { label: "Sistema de leads", description: "Formulario o chat, CRM, una tarea" },
+      platform: { label: "Plataforma a la medida", description: "Sitio, formularios, correo, almacén de datos" },
+      chatbot: { label: "Chatbot de IA", description: "Chat en el sitio con traspaso a una persona" },
+      agentic: {
+        label: "Flujo agéntico",
+        description: "OpenClaw, Grok o similar — se define en el descubrimiento",
+      },
+      unsure: { label: "Aún no estoy seguro", description: "Ayúdame a definirlo" },
+    },
+    name: "Nombre",
+    namePlaceholder: "Alex Johnson",
+    email: "Correo de trabajo",
+    emailPlaceholder: "alex@empresa.com",
+    company: "Empresa / Proyecto",
+    companyPlaceholder: "Acme Inc.",
+    message: "Cuéntanos en qué estás trabajando",
+    messagePlaceholder:
+      "Describe tu caso de uso, tus problemas actuales o el resultado que quieres lograr...",
+    pricingHint:
+      "¿Quieres conocer los precios? Cuéntanos qué tienes en mente y te responderemos con una cotización por escrito.",
+    submit: "Enviar mensaje",
+    sending: "Enviando...",
+    footnote: "Respondemos en un día hábil. Sin spam y sin llamadas en frío.",
+    successTitle: "Mensaje recibido",
+    successBody: "Te responderemos en un día hábil. También puedes reservar un horario ahora.",
+    successCta: "Reservar una llamada de descubrimiento",
+    errors: {
+      generic: "No pudimos enviar tu mensaje en este momento. Inténtalo de nuevo.",
+      rate_limited: "Demasiadas solicitudes. Inténtalo de nuevo en un minuto.",
+      too_large: "Tu mensaje es demasiado largo. Acórtalo e inténtalo de nuevo.",
+      invalid_request: "No pudimos leer la solicitud. Inténtalo de nuevo.",
+      invalid_name: "Ingresa un nombre válido.",
+      invalid_email: "Ingresa un correo electrónico válido.",
+      company_too_long: "El nombre de la empresa es demasiado largo.",
+      invalid_message: "Incluye una breve descripción del proyecto (de 10 a 3000 caracteres).",
+      invalid_intent: "El tipo de proyecto no es válido.",
+      not_configured: "El envío de consultas no está configurado. Escribe a admin@wayalabs.com.",
+      delivery_failed: "No pudimos entregar tu consulta. Escribe a admin@wayalabs.com.",
+      server_error: "No pudimos enviar tu mensaje en este momento. Escribe a admin@wayalabs.com.",
+    },
+  },
+};
+
+export const contact = { en, es };

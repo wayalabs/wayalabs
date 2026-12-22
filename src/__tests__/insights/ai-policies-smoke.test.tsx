@@ -109,9 +109,9 @@ describe("Insights public assets", () => {
 
 describe("Insights slug pages", () => {
   it("renders the featured brief with title, infographics, and PDF link, and without a code block", async () => {
-    const { default: InsightDetailPage } = await import("@/app/insights/[slug]/page");
+    const { default: InsightDetailPage } = await import("@/app/[lang]/insights/[slug]/page");
     const ui = await InsightDetailPage({
-      params: Promise.resolve({ slug: FEATURED_SLUG }),
+      params: Promise.resolve({ lang: "en", slug: FEATURED_SLUG }),
     });
     const { container } = render(ui);
 
@@ -149,13 +149,13 @@ describe("Insights slug pages", () => {
   });
 
   it("still renders every other Insights post", async () => {
-    const { default: InsightDetailPage } = await import("@/app/insights/[slug]/page");
+    const { default: InsightDetailPage } = await import("@/app/[lang]/insights/[slug]/page");
     const others = insightPosts.filter((post) => !post.body);
     expect(others.length).toBeGreaterThanOrEqual(1);
 
     for (const post of others) {
       const ui = await InsightDetailPage({
-        params: Promise.resolve({ slug: post.slug }),
+        params: Promise.resolve({ lang: "en", slug: post.slug }),
       });
       const { container, unmount } = render(ui);
       expect(

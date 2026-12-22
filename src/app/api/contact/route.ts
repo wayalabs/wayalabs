@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { deliverInquiry } from "@/lib/contact-delivery";
+import type { ContactErrorCode } from "@/lib/contact-validation";
 import {
   getClientIp,
   isRateLimited,
@@ -10,6 +11,7 @@ import {
 import { fileLead } from "@/lib/leads/crm";
 
 type ContactPayload = {
+  locale?: unknown;
   name: string;
   email: string;
   company?: string;
@@ -24,34 +26,35 @@ function asText(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
 
+function fail(error: string, code: ContactErrorCode, status: number) {
+  return NextResponse.json({ error, code }, { status });
+}
+
 export async function POST(request: Request) {
   try {
     const ip = getClientIp(request);
     if (isRateLimited(ip)) {
-      return NextResponse.json(
-        { error: "Too many requests. Please try again in a minute." },
-        { status: 429 }
-      );
+      return fail("Too many requests. Please try again in a minute.", "rate_limited", 429);
     }
 
     const declaredLength = Number(request.headers.get("content-length") ?? "0");
     if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_CHARS) {
-      return NextResponse.json({ error: "Request is too large." }, { status: 413 });
+      return fail("Request is too large.", "too_large", 413);
     }
 
     const raw = await request.text();
     if (raw.length > MAX_BODY_CHARS) {
-      return NextResponse.json({ error: "Request is too large." }, { status: 413 });
+      return fail("Request is too large.", "too_large", 413);
     }
 
     let parsed: unknown;
     try {
       parsed = JSON.parse(raw);
     } catch {
-      return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+      return fail("Invalid request.", "invalid_request", 400);
     }
     if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
-      return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+      return fail("Invalid request.", "invalid_request", 400);
     }
     const body = parsed as Partial<ContactPayload>;
 
@@ -68,26 +71,27 @@ export async function POST(request: Request) {
     const intent = asText(body.intent) || "unsure";
 
     if (name.length < 2 || name.length > 100) {
-      return NextResponse.json({ error: "Please enter a valid name." }, { status: 400 });
+      return fail("Please enter a valid name.", "invalid_name", 400);
     }
 
     if (!isValidEmail(email) || email.length > 200) {
-      return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+      return fail("Please enter a valid email address.", "invalid_email", 400);
     }
 
     if (company.length > 120) {
-      return NextResponse.json({ error: "Company name is too long." }, { status: 400 });
+      return fail("Company name is too long.", "company_too_long", 400);
     }
 
     if (message.length < 10 || message.length > 3000) {
-      return NextResponse.json(
-        { error: "Please include a short project description (10-3000 chars)." },
-        { status: 400 }
+      return fail(
+        "Please include a short project description (10-3000 chars).",
+        "invalid_message",
+        400,
       );
     }
 
     if (!isContactIntent(intent)) {
-      return NextResponse.json({ error: "Invalid project intent." }, { status: 400 });
+      return fail("Invalid project intent.", "invalid_intent", 400);
     }
 
     // Volume only. The message, name, and address go to email, not logs.
@@ -100,10 +104,11 @@ export async function POST(request: Request) {
       messageLength: message.length,
     });
 
-    const inquiry = { name, email, company, message, intent };
+    const locale = asText(body.locale) === "es" ? "es" : "en";
+    const inquiry = { name, email, company, message, intent, locale };
     const delivery = await deliverInquiry(inquiry);
     if (!delivery.ok) {
-      return NextResponse.json({ error: delivery.error }, { status: delivery.status });
+      return fail(delivery.error, delivery.code, delivery.status);
     }
 
     // Email first, then CRM. CRM failure is logged; the operator already has the mail.
@@ -121,9 +126,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch {
-    return NextResponse.json(
-      { error: "Unable to submit right now. Please email admin@wayalabs.com." },
-      { status: 500 }
-    );
+    return fail("Unable to submit right now. Please email admin@wayalabs.com.", "server_error", 500);
   }
 }

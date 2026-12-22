@@ -1,85 +1,60 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
+import { getDictionary } from "@/i18n/dictionary";
+import { localePath, type Locale } from "@/i18n/config";
 
 const projects = [
   {
     id: "urban-stone",
-    title: "Urban Stone Collective",
-    subtitle: "Countertop Fabrication — Website & Lead System",
-    category: "Lead system · live client",
-    description:
-      "Website and lead system for a granite, quartz, and quartzite countertop fabricator serving greater Cincinnati and Northern Kentucky. Quote requests and the Onyx chat email sales@. Onyx uses Ollama. A permit lead-sourcer runs unattended, and new leads are filed in a private CRM.",
-    tags: ["Lead Capture", "Permit sourcer", "CRM"],
-    stack: ["Next.js", "Ollama", "Supabase"],
     href: "/case-studies/urban-stone",
     externalUrl: "https://urbanstone.co",
     accentColor: "#d7dbe3",
   },
   {
     id: "queen-city-soundboard",
-    title: "Queen City Soundboard",
-    subtitle: "Cincinnati & NKY Live Events Guide",
-    category: "Platform · live client",
-    description:
-      "A guide to live music, comedy, and cultural events across Cincinnati and Northern Kentucky. Local calendar, official ticket links, city pages, and event submissions held for review. Social images are hosted by the site. Posting them is not automated yet.",
-    tags: ["Event Calendar", "Structured Data", "Local SEO"],
-    stack: ["Next.js 16", "Supabase", "Vercel"],
     href: "/case-studies/queen-city-soundboard",
     externalUrl: "https://queencitysoundboard.com",
     accentColor: "#c5cad3",
   },
   {
     id: "openclaw-agent",
-    title: "OpenClaw, private Echo runtime",
-    subtitle: "Cloud network, sandbox, gated tools",
-    category: "Studio research",
-    description:
-      "Echo keeps OpenClaw in a private cloud network. The session is sandboxed, and tool use sits behind gates. Studio research that informs how we integrate agents for clients — not a client brand for sale.",
-    tags: ["Sandbox", "Gated tools", "Private network"],
-    stack: ["OpenClaw", "Cloud network", "Owner approval"],
     href: "/case-studies/openclaw-agent",
     externalUrl: null,
     accentColor: "#f3f4f6",
   },
   {
     id: "grok-operators",
-    title: "Grok operator environments",
-    subtitle: "Isolated checkouts, review before any push",
-    category: "Studio research",
-    description:
-      "Grok sessions work inside one checkout per project, and a Python virtual environment when the runtime needs one. They draft changes, then stop for approval. The same class of agent can be integrated into a client build when discovery names it.",
-    tags: ["Human review", "Isolated environments", "Native workflows"],
-    stack: ["Grok", "Python venv", "Per-project checkout"],
     href: "/case-studies/grok-operators",
     externalUrl: null,
     accentColor: "#d7dbe3",
   },
-];
+] as const;
 
-export default function FeaturedProjects() {
+export default function FeaturedProjects({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).caseStudies.featured;
   return (
     <section className="py-24 px-6 bg-[var(--background)]">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-3">
-              Case Studies
+              {t.eyebrow}
             </p>
-            <h2 className="text-4xl font-bold tracking-tight">
-              Client proof first. Studio research labeled.
-            </h2>
+            <h2 className="text-4xl font-bold tracking-tight">{t.heading}</h2>
           </div>
           <Link
-            href="/case-studies"
+            href={localePath(locale, "/case-studies")}
             className="inline-flex items-center gap-2 text-sm text-[#d7dbe3] hover:opacity-80 transition-opacity whitespace-nowrap"
           >
-            All case studies <ArrowRight size={14} />
+            {t.allCaseStudies} <ArrowRight size={14} />
           </Link>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {projects.map(
-            ({ id, title, subtitle, category, description, tags, stack, href, externalUrl, accentColor }) => (
+          {projects.map(({ id, href, externalUrl, accentColor }) => {
+            const { title, subtitle, category, description, tags, stack } =
+              t.projects[id];
+            return (
               <article
                 key={id}
                 className="group relative flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden hover:border-opacity-60 transition-all duration-300"
@@ -144,11 +119,11 @@ export default function FeaturedProjects() {
                   {/* Actions */}
                   <div className="flex items-center justify-between">
                     <Link
-                      href={href}
+                      href={localePath(locale, href)}
                       className="text-sm font-medium flex items-center gap-1 hover:gap-2 transition-all"
                       style={{ color: accentColor }}
                     >
-                      Read case study <ArrowRight size={14} />
+                      {t.readCaseStudy} <ArrowRight size={14} />
                     </Link>
                     {externalUrl && (
                       <a
@@ -156,7 +131,7 @@ export default function FeaturedProjects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
-                        aria-label="Visit project"
+                        aria-label={t.visitProject}
                       >
                         <ExternalLink size={14} />
                       </a>
@@ -164,8 +139,8 @@ export default function FeaturedProjects() {
                   </div>
                 </div>
               </article>
-            )
-          )}
+            );
+          })}
         </div>
       </div>
     </section>

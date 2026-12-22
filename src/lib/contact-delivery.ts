@@ -1,14 +1,18 @@
+import type { ContactErrorCode } from "@/lib/contact-validation";
+
 export type Inquiry = {
   name: string;
   email: string;
   company: string;
   message: string;
   intent: string;
+  /** Site language the visitor was using; shown to the operator so replies can match it. */
+  locale?: string;
 };
 
 export type DeliveryResult =
   | { ok: true }
-  | { ok: false; status: number; error: string };
+  | { ok: false; status: number; error: string; code: ContactErrorCode };
 
 const FALLBACK =
   "Unable to deliver the inquiry. Email admin@wayalabs.com.";
@@ -39,6 +43,7 @@ export function renderInquiry(inquiry: Inquiry): { subject: string; text: string
       `Email: ${inquiry.email}`,
       `Company: ${company}`,
       `Intent: ${inquiry.intent}`,
+      ...(inquiry.locale === "es" ? ["Language: Spanish (es)"] : []),
       "",
       inquiry.message,
     ].join("\n"),
@@ -74,7 +79,7 @@ export async function deliverInquiry(
   fetchImpl: typeof fetch = fetch,
 ): Promise<DeliveryResult> {
   if (!isMailbox(inquiry.email)) {
-    return { ok: false, status: 400, error: "Please enter a valid email address." };
+    return { ok: false, status: 400, error: "Please enter a valid email address.", code: "invalid_email" };
   }
 
   const { apiKey, from, to, configured } = contactDeliveryConfig(env);
@@ -83,6 +88,7 @@ export async function deliverInquiry(
       ok: false,
       status: 503,
       error: "Inquiry delivery is not configured. Email admin@wayalabs.com.",
+      code: "not_configured",
     };
   }
 
@@ -105,11 +111,11 @@ export async function deliverInquiry(
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     });
   } catch {
-    return { ok: false, status: 502, error: FALLBACK };
+    return { ok: false, status: 502, error: FALLBACK, code: "delivery_failed" };
   }
 
   if (!response.ok) {
-    return { ok: false, status: 502, error: FALLBACK };
+    return { ok: false, status: 502, error: FALLBACK, code: "delivery_failed" };
   }
 
   return { ok: true };

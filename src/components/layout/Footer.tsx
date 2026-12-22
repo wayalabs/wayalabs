@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { CAL_BOOKING_URL } from "@/lib/booking";
 import { showOffersInNavigation } from "@/lib/site";
+import { localePath, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionary";
 
 // Inline SVGs — lucide-react v0.x removed brand icons
 const IconGitHub = () => (
@@ -21,37 +23,40 @@ const IconLinkedIn = () => (
   </svg>
 );
 
-const footerLinks = {
-  Services: [
-    { href: "/ai-solutions/chatbots", label: "AI Chatbots" },
-    { href: "/ai-solutions/agents", label: "AI Agents" },
-    { href: "/ai-solutions/integrations", label: "AI Integrations" },
-  ],
-  Company: [
-    ...(showOffersInNavigation ? [{ href: "/offers", label: "Offers" }] : []),
-    { href: "/case-studies", label: "Case Studies" },
-    { href: "/process", label: "Our Process" },
-    { href: "/about", label: "About" },
-    { href: "/insights", label: "Insights" },
-  ],
-  Contact: [
-    { href: CAL_BOOKING_URL, label: "Book discovery" },
-    { href: "mailto:admin@wayalabs.com", label: "admin@wayalabs.com" },
-  ],
-};
+type Props = { locale: Locale; t: Dictionary["common"] };
 
-export default function Footer() {
+export default function Footer({ locale, t }: Props) {
+  const f = t.footer;
+  const footerLinks = {
+    [f.services]: [
+      { href: "/ai-solutions/chatbots", label: f.chatbots },
+      { href: "/ai-solutions/agents", label: f.agents },
+      { href: "/ai-solutions/integrations", label: f.integrations },
+    ],
+    [f.company]: [
+      ...(showOffersInNavigation ? [{ href: "/offers", label: f.offers }] : []),
+      { href: "/case-studies", label: f.caseStudies },
+      { href: "/process", label: f.process },
+      { href: "/about", label: f.about },
+      { href: "/insights", label: f.insights },
+    ],
+    [f.contact]: [
+      { href: CAL_BOOKING_URL, label: f.bookDiscovery },
+      { href: "mailto:admin@wayalabs.com", label: "admin@wayalabs.com" },
+    ],
+  };
+
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--card)]">
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-12 mb-16">
           {/* Brand */}
           <div className="md:col-span-2">
-            <Link href="/" className="flex items-center gap-2 mb-4">
+            <Link href={localePath(locale, "/")} className="flex items-center gap-2 mb-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logos/wayalabs-mark.png"
-                alt="Wayalabs logo mark"
+                alt={t.nav.logoAlt}
                 width={44}
                 height={28}
                 className="h-7 w-auto shrink-0"
@@ -61,8 +66,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-sm text-[var(--muted)] leading-relaxed max-w-xs">
-              Lead systems for local trade. Platforms for local listings. Discovery
-              first. Agentic workflows scoped when the brief names them.
+              {f.tagline}
             </p>
             <div className="flex items-center gap-4 mt-6">
               <a
@@ -105,7 +109,7 @@ export default function Footer() {
                 {links.map((link) => (
                   <li key={link.href}>
                     <Link
-                      href={link.href}
+                      href={localePath(locale, link.href)}
                       target={link.href === CAL_BOOKING_URL ? "_blank" : undefined}
                       rel={link.href === CAL_BOOKING_URL ? "noopener noreferrer" : undefined}
                       className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
@@ -121,20 +125,20 @@ export default function Footer() {
 
         <div className="border-t border-[var(--border)] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-xs text-[var(--muted)]">
-            © {new Date().getFullYear()} Wayalabs. All rights reserved.
+            © {new Date().getFullYear()} Wayalabs. {f.rights}
           </p>
           <div className="flex items-center gap-6">
             <Link
-              href="/privacy"
+              href={localePath(locale, "/privacy")}
               className="text-xs text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
             >
-              Privacy Policy
+              {f.privacy}
             </Link>
             <Link
-              href="/terms"
+              href={localePath(locale, "/terms")}
               className="text-xs text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
             >
-              Terms
+              {f.terms}
             </Link>
           </div>
         </div>
