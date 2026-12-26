@@ -165,9 +165,31 @@ function SafeMarkdown({ text }: { text: string }) {
   return <div className="space-y-2 text-sm leading-relaxed">{blocks}</div>;
 }
 
+function isFinePointer(): boolean {
+  return window.matchMedia("(pointer: fine)").matches;
+}
+
+function isMobileSheet(): boolean {
+  return window.matchMedia("(max-width: 639px)").matches;
+}
+
+function syncVisualViewport(panel: HTMLElement | null) {
+  if (!panel) return;
+  const viewport = window.visualViewport;
+  if (!viewport) {
+    panel.style.removeProperty("--wl-chat-vvh");
+    panel.style.removeProperty("--wl-chat-vv-top");
+    return;
+  }
+  panel.style.setProperty("--wl-chat-vvh", `${Math.round(viewport.height)}px`);
+  panel.style.setProperty("--wl-chat-vv-top", `${Math.round(viewport.offsetTop)}px`);
+}
+
 export default function WayalabsChatWidget({ locale }: { locale: Locale }) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const listEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const router = useRouter();
@@ -227,7 +249,7 @@ export default function WayalabsChatWidget({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     if (!open) return;
-    inputRef.current?.focus();
+    if (isFinePointer()) inputRef.current?.focus();
     const onKey = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
@@ -237,6 +259,44 @@ export default function WayalabsChatWidget({ locale }: { locale: Locale }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const panel = panelRef.current;
+    const sync = () => syncVisualViewport(panel);
+    sync();
+    const viewport = window.visualViewport;
+    viewport?.addEventListener("resize", sync);
+    viewport?.addEventListener("scroll", sync);
+    window.addEventListener("resize", sync);
+    return () => {
+      viewport?.removeEventListener("resize", sync);
+      viewport?.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || !isMobileSheet()) return;
+    const previousOverflow = document.body.style.overflow;
+    const previousOverscroll = document.body.style.overscrollBehavior;
+    document.body.style.overflow = "hidden";
+    document.body.style.overscrollBehavior = "none";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.overscrollBehavior = previousOverscroll;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const scroller = listRef.current;
+    const frame = window.requestAnimationFrame(() => {
+      listEndRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (scroller) scroller.scrollTop = scroller.scrollHeight;
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [open, messages, busy, handoffOpen, handoffDone, handoffError]);
 
   function switchLang(next: Locale) {
     setLang(next);
@@ -318,13 +378,13 @@ export default function WayalabsChatWidget({ locale }: { locale: Locale }) {
   const contactHref = lang === "es" ? "/es/contact" : "/contact";
 
   return (
-    <div className="fixed bottom-6 right-5 z-[60] flex flex-col items-end gap-3">
+    <div className="fixed right-[max(0.75rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-[60] flex flex-col items-end gap-3 sm:right-5 sm:bottom-6">
       {greeting && !open && (
-        <div className="flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm shadow-lg">
-          <span>{t.greeting}</span>
+        <div className="flex max-w-[min(15rem,calc(100vw-5.5rem))] items-center gap-1 rounded-2xl border border-[var(--border)] bg-[var(--card)] py-1 pl-3 pr-1 text-xs shadow-lg sm:max-w-none sm:gap-2 sm:py-2 sm:pr-3 sm:text-sm">
+          <span className="min-w-0 truncate">{t.greeting}</span>
           <button
             type="button"
-            className="text-[var(--muted)] hover:text-[var(--foreground)]"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center text-[var(--muted)] hover:text-[var(--foreground)] sm:min-h-0 sm:min-w-0 sm:p-0.5"
             aria-label={t.dismissGreeting}
             onClick={() => {
               setGreeting(false);
@@ -342,13 +402,17 @@ export default function WayalabsChatWidget({ locale }: { locale: Locale }) {
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="flex h-[min(40rem,calc(100vh-6.5rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl"
+          className={cn(
+            "flex flex-col overflow-hidden overscroll-contain rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl",
+            "fixed left-2 right-2 top-[calc(var(--wl-chat-vv-top,0px)+max(0.5rem,env(safe-area-inset-top)))] h-[calc(var(--wl-chat-vvh,100dvh)-5.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-auto",
+            "sm:static sm:inset-auto sm:top-auto sm:h-[min(40rem,calc(100dvh-6.5rem))] sm:w-[min(24rem,calc(100vw-2rem))]",
+          )}
         >
-          <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border)] px-3 py-2 sm:px-4 sm:py-3">
             <h2 id={titleId} className="text-sm font-semibold tracking-tight">
               {t.title}
             </h2>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 sm:gap-2">
               <div className="inline-flex rounded-lg border border-[var(--border)] p-0.5 text-xs font-semibold" aria-label={t.language}>
                 {(["en", "es"] as const).map((code) => (
                   <button
@@ -357,7 +421,7 @@ export default function WayalabsChatWidget({ locale }: { locale: Locale }) {
                     aria-pressed={lang === code}
                     onClick={() => switchLang(code)}
                     className={cn(
-                      "rounded-md px-2 py-1",
+                      "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md px-2 py-1 sm:min-h-0 sm:min-w-0",
                       lang === code ? "bg-[#f3f4f6] text-[#07080c]" : "text-[var(--muted)]",
                     )}
                   >
@@ -368,7 +432,7 @@ export default function WayalabsChatWidget({ locale }: { locale: Locale }) {
               <button
                 type="button"
                 aria-label={t.close}
-                className="text-[var(--muted)] hover:text-[var(--foreground)]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[var(--muted)] hover:text-[var(--foreground)] sm:min-h-8 sm:min-w-8"
                 onClick={() => {
                   setOpen(false);
                   launcherRef.current?.focus();
@@ -379,14 +443,18 @@ export default function WayalabsChatWidget({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-3 pb-4" aria-live="polite">
+          <div
+            ref={listRef}
+            className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-3 pb-4"
+            aria-live="polite"
+          >
             {messages.length === 0 && (
               <div className="flex flex-wrap gap-2">
                 {t.chips.map((chip) => (
                   <button
                     key={chip.id}
                     type="button"
-                    className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--foreground)]"
+                    className="min-h-[44px] rounded-full border border-[var(--border)] px-3 py-2 text-xs text-[var(--muted)] hover:text-[var(--foreground)] sm:min-h-0 sm:py-1.5"
                     onClick={() => {
                       if (chip.id === "existing") setLeadType("existing");
                       if (chip.id === "new") setLeadType("new");
@@ -422,20 +490,20 @@ export default function WayalabsChatWidget({ locale }: { locale: Locale }) {
                 <form onSubmit={submitHandoff} className="space-y-2">
                   <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{t.handoffTitle}</p>
                   <div className="flex gap-2 text-xs">
-                    <button type="button" className={cn("rounded-md px-2 py-1", leadType === "new" && "bg-[#f3f4f6] text-[#07080c]")} onClick={() => setLeadType("new")}>
+                    <button type="button" className={cn("min-h-[44px] rounded-md px-3 py-2 sm:min-h-0 sm:px-2 sm:py-1", leadType === "new" && "bg-[#f3f4f6] text-[#07080c]")} onClick={() => setLeadType("new")}>
                       {t.leadNew}
                     </button>
-                    <button type="button" className={cn("rounded-md px-2 py-1", leadType === "existing" && "bg-[#f3f4f6] text-[#07080c]")} onClick={() => setLeadType("existing")}>
+                    <button type="button" className={cn("min-h-[44px] rounded-md px-3 py-2 sm:min-h-0 sm:px-2 sm:py-1", leadType === "existing" && "bg-[#f3f4f6] text-[#07080c]")} onClick={() => setLeadType("existing")}>
                       {t.leadExisting}
                     </button>
                   </div>
-                  <input name="name" required minLength={2} maxLength={100} placeholder={t.name} className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
-                  <input name="email" type="email" required maxLength={200} placeholder={t.email} className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
-                  <input name="company" maxLength={120} placeholder={t.company} className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
-                  <textarea name="note" maxLength={1000} rows={2} placeholder={t.note} className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
+                  <input name="name" required minLength={2} maxLength={100} placeholder={t.name} className="min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-base sm:min-h-0 sm:text-sm" />
+                  <input name="email" type="email" required maxLength={200} placeholder={t.email} className="min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-base sm:min-h-0 sm:text-sm" />
+                  <input name="company" maxLength={120} placeholder={t.company} className="min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-base sm:min-h-0 sm:text-sm" />
+                  <textarea name="note" maxLength={1000} rows={2} placeholder={t.note} className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-base sm:text-sm" />
                   <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
                   {handoffError && <p className="text-xs text-red-300">{handoffError}</p>}
-                  <button type="submit" disabled={busy} className="w-full rounded-xl bg-[#f3f4f6] px-3 py-2 text-sm font-medium text-[#07080c] disabled:opacity-60">
+                  <button type="submit" disabled={busy} className="min-h-[44px] w-full rounded-xl bg-[#f3f4f6] px-3 py-2 text-sm font-medium text-[#07080c] disabled:opacity-60 sm:min-h-0">
                     {busy ? t.sending : t.submit}
                   </button>
                 </form>
@@ -451,6 +519,7 @@ export default function WayalabsChatWidget({ locale }: { locale: Locale }) {
               </p>
             </div>
           )}
+            <div ref={listEndRef} aria-hidden="true" className="h-px w-full shrink-0" />
           </div>
 
           <form
@@ -472,12 +541,12 @@ export default function WayalabsChatWidget({ locale }: { locale: Locale }) {
               placeholder={t.placeholder}
               onChange={(event) => setDraft(event.target.value)}
               onKeyDown={onComposerKey}
-              className="w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:outline-none focus:border-[#d7dbe3]"
+              className="w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-base focus:outline-none focus:border-[#d7dbe3] sm:text-sm"
             />
             <button
               type="submit"
               disabled={busy || draft.trim().length === 0}
-              className="mt-2 w-full rounded-xl bg-[#f3f4f6] px-3 py-2 text-sm font-medium text-[#07080c] disabled:opacity-60"
+              className="mt-2 min-h-[44px] w-full rounded-xl bg-[#f3f4f6] px-3 py-2 text-sm font-medium text-[#07080c] disabled:opacity-60 sm:min-h-0"
             >
               {t.send}
             </button>
