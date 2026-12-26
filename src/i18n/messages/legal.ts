@@ -48,7 +48,7 @@ const en = {
       },
       {
         heading: "How we use data",
-        body: "We use submitted data to respond to inquiries, scope projects, communicate about services, and improve our website and service delivery.",
+        body: "We use submitted data to respond to inquiries, scope projects, communicate about services, and improve our website and service delivery. Chat messages are processed by xAI, and lead handoff summaries are emailed to Wayalabs.",
       },
       {
         heading: "Data sharing",
@@ -116,7 +116,7 @@ const es: typeof en = {
       },
       {
         heading: "Cómo usamos los datos",
-        body: "Usamos los datos enviados para responder consultas, definir el alcance de proyectos, comunicarnos sobre los servicios y mejorar nuestro sitio web y la prestación del servicio.",
+        body: "Usamos los datos enviados para responder consultas, definir el alcance de proyectos, comunicarnos sobre los servicios y mejorar nuestro sitio web y la prestación del servicio. Los mensajes del chat son procesados por xAI, y los resúmenes del traspaso se envían por correo a Wayalabs.",
       },
       {
         heading: "Compartir datos",
