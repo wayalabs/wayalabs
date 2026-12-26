@@ -120,3 +120,68 @@ export async function deliverInquiry(
 
   return { ok: true };
 }
+
+export type PlainEmail = {
+  to?: string;
+  replyTo: string;
+  subject: string;
+  text: string;
+};
+
+/** Operator mail that reuses the Resend contact configuration. */
+export async function deliverPlainEmail(
+  email: PlainEmail,
+  env: MailEnv = process.env,
+  fetchImpl: typeof fetch = fetch,
+): Promise<DeliveryResult> {
+  if (!isMailbox(email.replyTo)) {
+    return { ok: false, status: 400, error: "Please enter a valid email address.", code: "invalid_email" };
+  }
+
+  const { apiKey, from, to, configured } = contactDeliveryConfig(env);
+  if (!configured) {
+    return {
+      ok: false,
+      status: 503,
+      error: "Inquiry delivery is not configured. Email admin@wayalabs.com.",
+      code: "not_configured",
+    };
+  }
+
+  const recipient = email.to?.trim() || to;
+  if (!isMailbox(recipient)) {
+    return {
+      ok: false,
+      status: 503,
+      error: "Inquiry delivery is not configured. Email admin@wayalabs.com.",
+      code: "not_configured",
+    };
+  }
+
+  let response: Response;
+  try {
+    response = await fetchImpl("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to: [recipient],
+        reply_to: email.replyTo,
+        subject: email.subject.replace(/[\r\n]+/g, " ").slice(0, 180),
+        text: email.text,
+      }),
+      signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+    });
+  } catch {
+    return { ok: false, status: 502, error: FALLBACK, code: "delivery_failed" };
+  }
+
+  if (!response.ok) {
+    return { ok: false, status: 502, error: FALLBACK, code: "delivery_failed" };
+  }
+
+  return { ok: true };
+}
